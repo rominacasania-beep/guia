@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Creá tus carruseles virales</title>
+<title>Creá tus carruseles y reels</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
@@ -17,25 +17,40 @@ a.o{background:#fff;color:#6e1e2e;border:1px solid #6e1e2e}
 ol{list-style:none;padding:0;margin:26px 0;counter-reset:n}
 li{counter-increment:n;background:#fff;border-radius:14px;padding:14px 16px 14px 58px;margin-bottom:10px;position:relative}
 li::before{content:counter(n);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:#ebc9c9;color:#6e1e2e;font-weight:600;display:grid;place-items:center}
+h2{font:900 24px "Playfair Display",serif;color:#6e1e2e;text-align:center;margin-top:30px}
+ul{list-style:none;padding:0;margin:0 0 12px}
+ul li{counter-increment:none;padding:12px 16px;text-align:center}
+ul li::before{display:none}
+.c{display:block;margin:10px auto 0;font:600 14px Poppins,sans-serif;color:#6e1e2e;background:#fff;border:1px solid #6e1e2e;border-radius:99px;padding:9px 20px;cursor:pointer}
 .q{background:#ebc9c9;border-radius:14px;padding:14px 16px;font-weight:600;text-align:center}
 </style>
 </head>
 <body>
 <main>
-<h1>Creá tus carruseles virales</h1>
-<p class="s">Un solo archivo para tu Claude. Te arma el tema, la portada, las láminas y las descargás en foto o en video con movimiento.</p>
-<a class="b" href="carruseles-virales.zip" download>1 · Descargar el archivo para mi Claude</a>
+<h1>Tus carruseles y reels</h1>
+<p class="s">Un solo archivo: <b>descargalo y cargalo en tu Claude.</b> Te arma carruseles con fotos reales y te da ideas y guiones de reels.</p>
+<a class="b" href="carruseles-virales.zip" download>Descargar el archivo para mi Claude</a>
 <ol>
-<li>Descargalo. <b>No lo descomprimas.</b></li>
-<li>Abrí Claude, empezá un chat nuevo y adjuntá el archivo con el clip.</li>
-<li>Escribile:</li>
+<li>Descargalo con el botón. <b>No lo descomprimas.</b></li>
+<li>Abrí Claude, chat nuevo, y adjuntá el archivo con el clip.</li>
+<li>Copiá este mensaje y pegáselo a tu Claude:</li>
 </ol>
-<p class="q">«Usá este archivo y armame un carrusel»</p>
+<p class="q" id="msj">Usá este archivo. Preguntame lo que necesites y armame un carrusel y 5 ideas de reels, con reels de libros.</p>
+<button class="c" onclick="navigator.clipboard.writeText(document.getElementById('msj').textContent).then(()=>this.textContent='Copiado ✓')">Copiar el mensaje</button>
 <ol style="counter-reset:n 3">
-<li>Contestale las preguntas.</li>
-<li>Descargá el archivo que te entrega y abrilo con <b>Google Chrome en la compu</b>.</li>
-<li>Tocá «Todas en video» o «Todas en foto» y subilo a Instagram.</li>
+<li>Contestale las preguntas y elegí tu fondo.</li>
+<li>Abrí el archivo que te entrega con <b>Google Chrome en la compu</b>.</li>
+<li>Cambiá el fondo si querés y tocá «Todas en foto» o «Todas en video».</li>
 </ol>
+<h2>Reels de libros</h2>
+<p class="s">Entrás por un libro y salís a tu tema.</p>
+<ul>
+<li>«3 libros si querés empezar de nuevo»</li>
+<li>«Subrayé esto y frené»</li>
+<li>«Elegí un libro según cómo estás hoy»</li>
+<li>«Lo que hice después de leerlo»</li>
+</ul>
+<p class="s">Adentro del archivo hay 20 ideas, 5 guiones y los otros tipos de reels.</p>
 <a class="b o" href="estudio.html" target="_blank" rel="noopener">Probar el estudio ahora</a>
 <p class="s">¿Querés que lo recuerde siempre? Subí el mismo archivo en Claude → Configuración → Capacidades → Skills.</p>
 </main>
