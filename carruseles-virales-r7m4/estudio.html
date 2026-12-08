@@ -62,6 +62,10 @@ small{color:#7a5f64}
     </div>
     <label>Letra del título<select id="fuente"><option value="Playfair Display">Elegante</option><option value="Anton">Impacto</option><option value="Poppins">Moderna</option><option value="Caveat">Manuscrita</option></select></label>
     <label>Tu usuario<input type="text" id="usuario"></label>
+    <label>Efecto para que deslicen<select id="efecto"><option value="">Sin efecto</option><option value="viaje">Línea que viaja (con emoji o con vos)</option><option value="zoom">Zoom: cada lámina se acerca</option><option value="revelar">Revelar: de borrosa a nítida</option><option value="sobre">Sobre que se abre</option></select></label>
+    <small id="ayuda"></small>
+    <div id="deViaje"><label>Emoji que viaja<input type="text" id="viajero" maxlength="4"></label>
+    <div class="fila"><label class="file">Mi recorte (PNG sin fondo)<input type="file" id="recorte" accept="image/png,image/webp"></label><button id="sinrecorte">Sacar</button></div></div>
   </div>
   <div class="card">
     <b>Descargar todo</b>
@@ -125,13 +129,43 @@ function escribir(b,px0,y,peso,fam,color,acento,t,ini,centro){
   x.globalAlpha=1;
 }
 function caja(px,y,w,h,r,color,alfa){x.globalAlpha=alfa;x.fillStyle=color;x.beginPath();x.roundRect(px,y,w,h,r);x.fill();x.globalAlpha=1}
+/* ---------- efectos para deslizar: unen una lámina con la otra ---------- */
+let recorte=null;
+const avance=n=>D.laminas.length>1?n/(D.laminas.length-1):1;
+const entre=(n,t)=>{const a=avance(Math.max(n-1,0));return a+(avance(n)-a)*ease(t/900)};
+function hilo(n,t,color){
+  const yy=gx=>H-150+24*Math.sin(gx/170), N=D.laminas.length;
+  const desde=n===0?96:0, hasta=n===N-1?W/2:W;
+  x.strokeStyle=color;x.lineWidth=7;x.lineCap="round";x.setLineDash([2,22]);x.beginPath();
+  for(let px=desde;px<=hasta;px+=6)x.lineTo(px,yy(n*W+px));
+  x.stroke();x.setLineDash([]);
+  const px=n===N-1?W/2:150+(W-300)*ease(t/1400), py=yy(n*W+px);
+  if(recorte){const h=430,w=recorte.width*h/recorte.height,salto=t<1400?Math.abs(Math.sin(t/110))*14:0;x.drawImage(recorte,px-w/2,py-h+20-salto,w,h)}
+  else{x.font='92px "Segoe UI Emoji","Apple Color Emoji",sans-serif';x.textAlign="center";x.textBaseline="middle";x.fillStyle=color;x.fillText(D.viajero||"🤍",px,py-8);x.textAlign="left"}
+}
+function sobre_(n,t,acento){ /* un sobre que se va abriendo: cerrado en la 1, carta afuera en la última */
+  const p=entre(n,t), w=560, h=340, px=(W-w)/2, py=900, medio=px+w/2;
+  const poli=(pts,col,som)=>{x.beginPath();pts.forEach(([a,b])=>x.lineTo(a,b));x.closePath();x.fillStyle=col;x.shadowColor="#0003";x.shadowBlur=som;x.fill();x.shadowBlur=0};
+  const abre=Math.min(p*2,1), punta=py+195*(1-2*abre);
+  caja(px,py,w,h,22,acento,1);
+  if(abre>=.5)poli([[px,py],[medio,punta],[px+w,py]],"#e3c4bd",0);
+  const sube=Math.max(p-.35,0)/.65*250;
+  x.shadowColor="#0003";x.shadowBlur=18;caja(px+40,py+30-sube,w-80,h-60,14,"#fffaf5",1);x.shadowBlur=0;
+  for(let k=0;k<3;k++)caja(px+100,py+85-sube+k*46,w-200-(k===2?140:0),12,6,acento,.35);
+  poli([[px,py],[medio,py+210],[px,py+h]],"#ecd3cc",6);poli([[px+w,py],[medio,py+210],[px+w,py+h]],"#ecd3cc",6);
+  poli([[px,py+h],[medio,py+160],[px+w,py+h]],"#f1dcd5",10);
+  if(abre<.5){poli([[px,py],[medio,punta],[px+w,py]],"#f4e3dd",12);x.beginPath();x.arc(medio,punta-6,34,0,7);x.fillStyle=acento;x.fill()}
+}
 function dibujar(n,t){
   const s=D.laminas[n]; let [fondo,letra,acento]=D.col; const fam=D.fuente, M=96, A=W-M*2;
   x.clearRect(0,0,W,H); x.fillStyle=fondo; x.fillRect(0,0,W,H);
-  const img=fotos.get(s);
+  const serie=D.efecto==="zoom"||D.efecto==="revelar";
+  const img=fotos.get(s)||(serie?fotos.get(D.laminas[0]):null);
   if(img){
     const z=Math.max(W/img.width,H/img.height)*(1+.07*Math.min(t/DUR,1)), w=img.width*z, h=img.height*z;
-    x.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+    if(D.efecto==="zoom"){const k=Math.max(W/img.width,H/img.height)*(1+2.2*entre(n,t));x.drawImage(img,(W-img.width*k)/2,(H-img.height*k)/2,img.width*k,img.height*k)}
+    else if(D.efecto==="revelar"){x.filter=`blur(${Math.round(55*(1-entre(n,t)))}px)`;x.drawImage(img,(W-w)/2-60,(H-h)/2-60,w+120,h+120);x.filter="none"}
+    else x.drawImage(img,(W-w)/2,(H-h)/2,w,h);
     const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,"#0006"); g.addColorStop(.5,"#0005"); g.addColorStop(1,"#000c");
     x.fillStyle=g; x.fillRect(0,0,W,H); letra="#fff";
   }else{
@@ -144,9 +178,11 @@ function dibujar(n,t){
     caja((W-w)/2,92,w,62,31,acento,q);x.globalAlpha=q;x.fillStyle=D.col[0];x.textBaseline="middle";x.fillText(s.arriba,(W-w)/2+28,124);x.globalAlpha=1}
   const items=String(s.texto||"").split("\n").filter(Boolean);
   if(s.tipo==="portada"||s.tipo==="frase"||s.tipo==="cierre"){
-    const T=ajustar(s.titulo,fam==="Poppins"?800:fam==="Anton"?400:700,fam,s.tipo==="portada"?132:112,A,640);
+    const abajo=D.efecto==="sobre"||(D.efecto==="viaje"&&recorte);
+    const T=ajustar(s.titulo,fam==="Poppins"?800:fam==="Anton"?400:700,fam,s.tipo==="portada"?132:112,A,abajo?300:640);
     const S=s.texto?ajustar(s.texto,400,"Poppins",46,A-60,240):null;
-    let y=img&&s.tipo==="portada"?H-250-T.alto-(S?S.alto+50:0):(H-T.alto-(S?S.alto+60:0))/2+20;
+    let y=img&&(s.tipo==="portada"||serie)?H-250-T.alto-(S?S.alto+50:0):(H-T.alto-(S?S.alto+60:0))/2+20;
+    if(abajo)y=200;
     if(s.tipo==="frase"){x.font=F(900,300,"Playfair Display");x.fillStyle=acento;x.globalAlpha=.25*ease(t/600);x.textBaseline="alphabetic";x.fillText("“",M-10,y+40);x.globalAlpha=1}
     escribir(T,M,y,fam==="Poppins"?800:fam==="Anton"?400:700,fam,letra,sobre,t,200,true); y+=T.alto+50;
     if(S){
@@ -155,6 +191,7 @@ function dibujar(n,t){
         escribir(S,M,y+10,600,"Poppins",D.col[0],null,t,1350,true);x.restore()}
       else escribir(S,M,y,400,"Poppins",letra,null,t,1100,true);
     }
+    if(D.efecto==="sobre")sobre_(n,t,D.col[2]);
   }else{
     let y=210;
     if(s.tipo==="paso"){const num=(s.arriba||"").match(/\d+/);x.font=F(900,340,"Playfair Display");x.textBaseline="alphabetic";x.fillStyle=sobre;x.globalAlpha=ease(t/500);
@@ -179,6 +216,7 @@ function dibujar(n,t){
         escribir(B,M+40+dx,yy+80,600,"Poppins",letra,null,t,1100+k*900,false)});
     }else if(s.texto){const S=ajustar(s.texto,400,"Poppins",50,A,H-190-y);escribir(S,M,y,400,"Poppins",letra,null,t,900,false)}
   }
+  if(D.efecto==="viaje")hilo(n,t,sobre);
   /* pie: usuario, puntos y flecha */
   x.textBaseline="middle";x.font=F(600,30,"Poppins");x.fillStyle=letra;x.globalAlpha=.75;x.fillText(D.usuario||"",M,H-72);x.globalAlpha=1;
   const N=D.laminas.length;
@@ -261,7 +299,13 @@ async function todo(tipo){
 $("zipFotos").onclick=()=>tarea(()=>todo("png"));
 $("zipVideos").onclick=()=>tarea(()=>todo("video"));
 
-colores();ver(0);requestAnimationFrame(bucle);
+const AYUDA={viaje:"Una línea une todas las láminas. Con tu recorte, usá portada, frase o cierre con poco texto.",zoom:"Poné UNA foto en la lámina 1: las demás la acercan solas.",revelar:"Poné UNA foto en la lámina 1: arranca borrosa y se aclara al final.",sobre:"Usá portada, frase y cierre, con título corto."};
+function efecto(){$("efecto").value=D.efecto||"";$("ayuda").textContent=AYUDA[D.efecto]||"";$("deViaje").hidden=D.efecto!=="viaje";$("viajero").value=D.viajero||"🤍"}
+$("efecto").onchange=e=>{D.efecto=e.target.value;guardar();efecto();t0=performance.now()};
+$("viajero").oninput=e=>{D.viajero=e.target.value;guardar()};
+$("recorte").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{recorte=im;t0=performance.now()};im.src=URL.createObjectURL(f)};
+$("sinrecorte").onclick=()=>{recorte=null;$("recorte").value=""};
+efecto();colores();ver(0);requestAnimationFrame(bucle);
 </script>
 </body>
 </html>
