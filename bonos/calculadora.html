@@ -57,7 +57,7 @@ input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
     <div class="r"><small>Retorno</small><b id="oRet"></b><p>Cuánto volvió por cada dólar de anuncios</p></div>
     <div class="r"><small>Costo por venta</small><b id="oCpv"></b><p>Lo que pagaste en anuncios por cada venta</p></div>
     <div class="r"><small>Punto de empate</small><b id="oEmp"></b><p>Lo máximo que podés pagar por venta sin perder</p></div>
-    <div class="r"><small>Regla de corte</small><b id="oCorte"></b><p>Un anuncio que gastó esto sin vender, se apaga</p></div>
+    <div class="r"><small>Regla de corte</small><b id="oCorte"></b><p>Un conjunto que gastó esto sin vender, se apaga</p></div>
     <div class="r"><small>Ventas para llegar a tu meta</small><b id="oNec"></b><p>Por día, con tu costo por venta de hoy</p></div>
   </section>
 
@@ -77,10 +77,10 @@ function calc(){
   $("oRet").textContent=isFinite(ret)?ret.toLocaleString("es",{maximumFractionDigits:1}):"—";
   $("oCpv").textContent=usd(cpv);
   $("oEmp").textContent=usd(neto);
-  $("oCorte").textContent=usd(precio/2);
+  $("oCorte").textContent=usd(15);
   $("oNec").textContent=(isFinite(margen)&&margen>0)?Math.ceil(meta/margen).toLocaleString("es"):"—";
   const v=$("veredicto");
-  if(ventas===0){v.className="veredicto";v.textContent=gasto>=precio/2?"Sin ventas y ya gastaste la mitad del precio: tocá la regla de corte.":"Todavía sin ventas. Esperá a llegar a la regla de corte antes de decidir.";}
+  if(ventas===0){v.className="veredicto";v.textContent=gasto>=15?"Ya gastaste 15 dólares sin vender: ese conjunto se apaga.":"Todavía sin ventas. Esperá a llegar a la regla de corte antes de decidir.";}
   else if(cpv>neto){v.className="veredicto mal";v.textContent="Hoy cada venta te cuesta más de lo que te deja. No escales: cortá lo que no vende y sacá una tanda nueva.";}
   else if(ganancia>=meta){v.className="veredicto bien";v.textContent="Hoy llegaste a tu meta. Si esto se repite varios días seguidos, es momento de escalar.";}
   else{v.className="veredicto bien";v.textContent="Hoy ganaste plata, aunque todavía no llegás a tu meta. Vas bien: renová lo que vende.";}

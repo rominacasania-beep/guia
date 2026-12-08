@@ -46,7 +46,7 @@ details .pide{margin-top:8px;background:var(--sea-soft);border-radius:8px;paddin
 const Q={
 "Instalación y Claude":[
  ["Se trabó la instalación","Copiá el mensaje de error completo y pegáselo a Claude. Casi siempre lo resuelve solo.","Me salió este error. ¿Qué pasó y cómo lo arreglo? Explicámelo simple."],
- ["Me quedé sin uso del plan","Un tema por chat y pedidos claros en un solo mensaje. Cuando un chat se hace largo, cerralo y seguí en uno nuevo.","Pasá la posta."],
+ ["Me quedé sin uso del plan","Un tema por chat y pedidos claros en un solo mensaje. Cuando un chat se hace largo, cerralo y seguí en uno nuevo. Si tenés rutinas programadas, mirá cuántas veces corren: ninguna cada hora, y apagá las que miran algo que ya pausaste.","Pasá la posta."],
  ["Claude dice «listo» y no funciona","Si no puede mostrarte la prueba, no está listo.","Mostrame la prueba de que funciona."],
  ["Claude no se acuerda de lo que hicimos","Lo que no se guardó en el cerebro se pierde al cerrar el chat. Guardá al terminar cada sesión.","Guardá esto en el cerebro."],
  ["No entiendo una palabra que usa","Para eso está. Pedile que lo explique como si no supieras nada.","Explicame eso de nuevo, sin palabras técnicas."],
@@ -56,18 +56,25 @@ const Q={
  ["Hice una compra de prueba y no me llegó el producto","No sigas hasta arreglarlo. Suele ser el enlace de entrega cerrado o el producto sin entregable.","Revisá por qué no llegó la entrega de mi compra de prueba."],
  ["El checkout se ve en otro idioma","Hay partes que no se traducen solas: botones, rótulos, título de la pestaña.","Mirá el checkout como lo ve una compradora de ese país y decime qué quedó sin traducir."],
  ["Aparece un precio distinto al que puse","Verificá en el checkout real, no en el panel.","Abrí el checkout y decime qué precio y qué moneda muestra."],
- ["Una clienta dice que no recibió el producto","Mirá si escribió mal su mail. Se corrige y se reenvía.","Buscá la venta de este mail y reenviale la entrega."]],
+ ["Llega gente al checkout y nadie compra","Abrí el checkout en su dirección pública, no en la vista de edición. En una tienda nueva suelen venir prendidos nombre, teléfono y dirección: dejá solo el mail. Que se vean los medios de pago y que la foto muestre lo que se compra.","Abrí mi checkout público y mostrame con un semáforo qué datos pide, qué medios de pago se ven y qué falta."],
+ ["Una clienta dice que no recibió el producto","Mirá si escribió mal su mail. Se corrige y se reenvía.","Buscá la venta de este mail y reenviale la entrega."],
+ ["Archivé una tienda y una compradora no puede descargar","Al archivar la tienda, el enlace de descarga del mail de compra deja de andar. Reenviar la entrega no sirve: manda el mismo enlace. Mandale su acceso por fuera de la tienda. Y la próxima vez, avisá a todas antes de archivar.","Esta compradora no puede descargar porque archivé la tienda. Redactame un mail corto con su acceso nuevo."],
+ ["Tengo material de otra persona y quiero venderlo","Tenerlo guardado no te da derecho a venderlo. Separá lo que tiene derechos de autor y escribí tu contenido propio.","Revisá esta carpeta y decime qué archivos tienen derechos de autor y no puedo vender."]],
 "Anuncios":[
  ["La imagen salió con letras raras","Pasa seguido. No se arregla: se genera de nuevo dándole el texto exacto.","Dame de nuevo el pedido de imagen, con el texto exacto que tiene que decir."],
  ["Meta rechazó mi anuncio","Suele ser por prometer un resultado o por hablarle a la persona de su problema de forma directa.","Meta rechazó este anuncio. Decime qué puede haber sido y reescribilo."],
  ["Meta me pide verificar la cuenta o me la restringe","Hacé la verificación con tus datos reales. No abras cuentas nuevas para saltearla: empeora el problema.",""],
  ["Todos mis anuncios se parecen","Cambiá el formato, no solo el texto. Mirá el bono de tipos de anuncio.","Haceme la próxima tanda con tres formatos distintos."],
- ["Se frenaron todos los anuncios de un país a la vez","Casi siempre es la página de Facebook: quedó desactivada y los anuncios dicen que «la página no está publicada». Se vuelve a activar desde la lista de tus páginas.","Revisá si alguna de mis páginas de Facebook quedó desactivada y decime cómo activarla."]],
+ ["Terminó mi oferta y tengo anuncios que la nombran","Los que están vendiendo no se tocan. Los nuevos y las renovaciones salen sin ofertas con fecha: así no hay que rehacer todo cuando vence.","Haceme la próxima tanda sin nombrar ofertas con fecha."],
+ ["Se frenaron todos los anuncios de un país a la vez","Casi siempre es la página de Facebook: quedó desactivada y los anuncios dicen que «la página no está publicada». Se vuelve a activar desde la lista de tus páginas.","Revisá si alguna de mis páginas de Facebook quedó desactivada y decime cómo activarla."],
+ ["Mis anuncios le salen a gente que ya me compró","Armá una audiencia con las compradoras de tu tienda y excluila en cada conjunto nuevo. Los conjuntos que ya corren no se tocan.","Armá la audiencia de compradoras de mi tienda y excluila en los próximos conjuntos que subamos."]],
 "Campaña y números":[
  ["Gasté y no vendí nada","Es normal en las primeras tandas. Aplicá la regla de corte y sacá una tanda nueva antes de cambiar de producto.","Decime qué anuncios apagar según la regla de corte."],
  ["La campaña empezó a gastar a mitad del día","Se creó sin hora de inicio. No se puede corregir: se borra y se hace de nuevo para las 00:00.","Rehacé la campaña con inicio mañana a las 00:00, en pausa."],
  ["Cambié un presupuesto y el conjunto quedó en pausa","Pasa al editar. Hay que reactivarlo y volver a mirar.","Revisá si algún conjunto quedó en pausa y avisame."],
  ["Le pedí un cambio a Claude en Meta y no se ve","Quedó guardado como borrador: un borrador no corre. Hay que publicarlo y volver a leer el estado.","Publicá el cambio que quedó en borrador y mostrame que está vivo."],
+ ["Una cuenta publicitaria me pide un pago","Mientras tenga un pago pendiente, frena los anuncios y no deja publicar cambios. Primero se paga. Después se revisa que cada conjunto haya quedado en su presupuesto.","Revisá si alguna de mis cuentas publicitarias tiene un pago pendiente y si algún cambio quedó sin publicar."],
+ ["Un día vendí mucho y al otro casi nada","Antes de tocar nada, buscá el porqué: si una cuenta se frenó, si las rutinas corrieron, qué anuncios salieron, qué producto trajo la plata, cuánto sumaron las ofertas de después y a qué hora compraron. Anotalo: así el día bueno se repite.","Anotá en mi cerebro por qué hoy vendí más o menos que ayer, mirando esas 6 cosas."],
  ["El panel dice que vendí y en la tienda no hay nada","Vale la tienda. El panel a veces cuenta ventas que no se cobraron.","Compará las ventas del panel con las cobradas en la tienda."],
  ["Vendí en la tienda y el panel muestra cero","Falta el token del píxel o está mal pegado.","Comprobá si el píxel y el token están registrando compras."],
  ["Tuve un día buenísimo y quiero subir todo","Subí poco y solo donde hubo venta hoy. Un día no es una tendencia.","Armá mi plan de escala de hoy."]],
@@ -79,7 +86,7 @@ const Q={
 "Países nuevos":[
  ["Abrí un país y no vende","Si a los 4 días gastó y no vendió, se apaga y se abre el siguiente. Anotá por qué.","Apagamos este país. Anotalo en mis decisiones con el motivo."],
  ["Mi país vende, pero no deja ganancia","Si pasa dos semanas en empate, se apaga igual: con las comisiones, perdés. Apagar es apagar todo: anuncios, mails automáticos y aviso a las compradoras con su acceso.","Apagamos este país: hacé la lista completa y decime qué sigue prendido."],
- ["¿Mi campaña va solo a mi país?","No: va a todos los países donde se habla tu idioma, con el idioma como filtro. Antes, confirmá que tu plataforma cobre en cada uno.","Decime en qué países se habla mi idioma y en cuáles cobra mi plataforma de pagos."],
+ ["¿Mi campaña va solo a mi país?","No: va a la región entera donde se habla tu idioma, con el idioma como filtro. Antes, confirmá que tu plataforma cobre en cada uno.","Decime en qué países se habla mi idioma y en cuáles cobra mi plataforma de pagos."],
  ["No sé si la traducción suena natural","Pedí una revisión en limpio, y si podés, que la lea alguien del país.","Revisá este texto como si fueras de ese país y marcá lo que suena a traducción."]]
 };
 const L=document.getElementById("lista");

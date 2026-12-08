@@ -180,6 +180,7 @@ a.bono{display:block;text-decoration:none;color:inherit;border-color:var(--sea)}
 table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
+table.mini{min-width:0}
 th{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
 td:first-child{font-weight:700}
 .chip{display:inline-block;font-size:.76rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--sea-soft);color:var(--sea);white-space:nowrap}
@@ -253,9 +254,9 @@ footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);color:v
 </div>
 
 <div class="paso" style="margin-top:24px">
-  <h3>Empezá por acá: pasale esta guía a tu Claude</h3>
+  <h3>Empezá por acá: bajá el kit y dáselo a tu Claude</h3>
   <p>No tenés que leer ni entender todo esto vos sola, ni copiar y pegar nada. Bajás un archivo, le decís una frase a Claude y él hace el resto.</p>
-  <div class="tw"><table>
+  <div class="tw"><table class="mini">
     <tbody>
       <tr><td>1</td><td>Instalá Claude en tu computadora (paso 0.1, con todos los clics)</td></tr>
       <tr><td>2</td><td>Descargá el kit con el botón de abajo. Queda en tu carpeta Descargas</td></tr>
@@ -264,14 +265,17 @@ footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);color:v
     </tbody>
   </table></div>
   <button class="grande bajaKit" type="button">Descargar el kit</button>
+  <div class="prompt" style="margin-top:14px"><div class="ph"><span>Escribile esto a Claude, y nada más</span><button class="btn" data-copy="pUno">Copiar</button></div>
+<pre id="pUno">Instalá el kit kit-de-0-a-100 que está en mi carpeta Descargas y guiame paso a paso.</pre></div>
+  <p class="tip"><b>No hay nada más que pegar.</b> Los pedidos de esta guía ya los sabe tu Claude. Cada vez que vuelvas, escribile <b>«seguimos»</b>.</p>
   <p class="aviso enCel" hidden><b>Estás en el celular.</b> El kit se usa en la computadora, porque ahí se instala Claude. Abrí esta misma dirección en tu compu y descargalo desde ahí.</p>
   <p class="sub"><b>¿Tocás el botón y no baja nada?</b> Casi siempre es porque la página se abrió adentro de Instagram o WhatsApp. Copiá la dirección, pegala en Chrome (o Safari, o Edge) y tocá el botón de nuevo.</p>
-  <div class="tw"><table>
+  <div class="tw"><table class="mini">
     <thead><tr><th>Qué hay adentro del kit</th><th>Para qué</th></tr></thead>
     <tbody>
       <tr><td>Esta guía completa</td><td>Para que tu Claude la tenga entera y no tengas que copiarle nada</td></tr>
       <tr><td>Tu cerebro inicial</td><td>El manual, tu tablero, las reglas del método, los números y los errores típicos</td></tr>
-      <tr><td>20 skills</td><td>Un manual por tarea: los 12 escalones, el plan de escala, abrir un país y el día a día</td></tr>
+      <tr><td>22 skills</td><td>Un manual por tarea: los 12 escalones, el plan de escala, abrir un país y el día a día</td></tr>
       <tr><td>El motor de PDF</td><td>Traduce tus PDF a otro idioma sin romper el diseño, con su paso a paso. Solo Windows</td></tr>
       <tr><td>El instalador</td><td>Las instrucciones que sigue Claude para dejar todo andando</td></tr>
     </tbody>
@@ -350,7 +354,7 @@ Abajo va también el texto completo, por si no podés abrir el enlace. Quiero qu
     <tbody>
       <tr><td>Claude, plan Pro como mínimo</td><td>Unos 20 dólares por mes. La versión gratis no alcanza</td><td>Desde el día 1</td></tr>
       <tr><td>Tienda</td><td>Yo uso Impultienda. Tiene 45 días gratis</td><td>Cuando tengas el producto</td></tr>
-      <tr><td>Anuncios</td><td>35 dólares por día mientras probás</td><td>Cuando salgan tus primeros anuncios</td></tr>
+      <tr><td>Anuncios</td><td>25 dólares por día mientras probás</td><td>Cuando salgan tus primeros anuncios</td></tr>
       <tr><td>Una computadora</td><td>Windows o Mac. Con el celular solo no alcanza</td><td>Desde el día 1</td></tr>
     </tbody>
   </table></div>
@@ -360,8 +364,8 @@ Abajo va también el texto completo, por si no podés abrir el enlace. Quiero qu
     <tbody>
       <tr><td>Claude, el primer mes</td><td>Unos 20 dólares</td></tr>
       <tr><td>La tienda</td><td>0 los primeros 45 días. Después tiene un costo mensual: miralo en su página y anotate la fecha en que termina la prueba</td></tr>
-      <tr><td>La primera prueba de anuncios</td><td>5 anuncios a 7 dólares por día son 35 por día. Cuatro días de prueba: unos 140 dólares</td></tr>
-      <tr><td><b>Para tu primer intento</b></td><td><b>Reservá entre 150 y 200 dólares</b> para la primera prueba, que puedas perder mientras aprendés. Para llegar al escalón 10 calculá entre 250 y 350</td></tr>
+      <tr><td>La primera prueba de anuncios</td><td>5 anuncios a 5 dólares por día son 25 por día. Cuatro días de prueba: unos 100 dólares</td></tr>
+      <tr><td><b>Para tu primer intento</b></td><td><b>Reservá entre 100 y 150 dólares</b> para la primera prueba, que puedas perder mientras aprendés. Para llegar al escalón 10 calculá entre 200 y 300</td></tr>
     </tbody>
   </table></div>
   <h3>Dudas antes de empezar</h3>
@@ -403,7 +407,7 @@ Abajo va también el texto completo, por si no podés abrir el enlace. Quiero qu
       <tr><td>Pestaña Code</td><td>La parte de Claude que puede trabajar dentro de tu computadora: crear archivos, instalar cosas, abrir páginas. El chat común no puede</td></tr>
       <tr><td>Cerebro</td><td>Una carpeta de notas en tu computadora. Ahí Claude guarda lo que aprende de tu negocio para no olvidarlo de un día para el otro</td></tr>
       <tr><td>Skill</td><td>Un manual que Claude sigue para hacer bien una tarea, por ejemplo armar tu tienda</td></tr>
-      <tr><td>Kit (el zip)</td><td>Un solo archivo que trae el cerebro inicial y las 20 skills. Claude lo abre y lo instala solo</td></tr>
+      <tr><td>Kit (el zip)</td><td>Un solo archivo que trae el cerebro inicial y las 22 skills. Claude lo abre y lo instala solo</td></tr>
       <tr><td>Conector</td><td>Un permiso para que Claude vea una cuenta tuya (anuncios, ventas, mail) sin que le pases la contraseña</td></tr>
     </tbody>
   </table></div>
@@ -431,8 +435,11 @@ Abajo va también el texto completo, por si no podés abrir el enlace. Quiero qu
   </div>
 
   <div class="paso"><header><span class="k">0.2</span><h3>Descargá el kit</h3></header>
-    <p>Es un solo archivo. Trae esta guía completa, tu cerebro y las 20 skills. No lo abras: lo abre Claude.</p>
+    <p>Es un solo archivo. Trae esta guía completa, tu cerebro y las 22 skills. No lo abras: lo abre Claude.</p>
     <button class="grande bajaKit" type="button">Descargar el kit</button>
+  <div class="prompt" style="margin-top:14px"><div class="ph"><span>Escribile esto a Claude, y nada más</span><button class="btn" data-copy="pUno">Copiar</button></div>
+<pre id="pUno">Instalá el kit kit-de-0-a-100 que está en mi carpeta Descargas y guiame paso a paso.</pre></div>
+  <p class="tip"><b>No hay nada más que pegar.</b> Los pedidos de esta guía ya los sabe tu Claude. Cada vez que vuelvas, escribile <b>«seguimos»</b>.</p>
   <p class="aviso enCel" hidden><b>Estás en el celular.</b> El kit se usa en la computadora, porque ahí se instala Claude. Abrí esta misma dirección en tu compu y descargalo desde ahí.</p>
   <p class="sub"><b>¿Tocás el botón y no baja nada?</b> Casi siempre es porque la página se abrió adentro de Instagram o WhatsApp. Copiá la dirección, pegala en Chrome (o Safari, o Edge) y tocá el botón de nuevo.</p>
     <p class="sub">Te pregunta si querés guardarlo: decí que sí. Si el navegador avisa que «este tipo de archivo puede dañar tu equipo», tocá <b>Conservar</b>: es un archivo comprimido con textos adentro. Queda en tu carpeta Descargas con el nombre <b>kit-de-0-a-100</b>.</p>
@@ -714,7 +721,7 @@ Abajo va también el texto completo, por si no podés abrir el enlace. Quiero qu
     <thead><tr><th></th><th>Quién reparte</th><th>Pensalo así</th><th>Para qué lo uso</th></tr></thead>
     <tbody>
       <tr><td>ABO</td><td>Vos. Le ponés un monto a cada conjunto</td><td>Le das la misma plata a cada una de tus vendedoras, para ver cuál vende</td><td>Para probar: todos los anuncios reciben lo mismo y la comparación es justa</td></tr>
-      <tr><td>CBO</td><td>Meta. Le ponés un monto a la campaña y él lo reparte</td><td>Le das toda la plata a un encargado y él decide a quién mandarla</td><td>Cuando ya sé qué funciona y quiero que Meta empuje lo mejor. Se usa recién cuando un país tiene 3 ganadores; hasta ahí, todo en ABO</td></tr>
+      <tr><td>CBO</td><td>Meta. Le ponés un monto a la campaña y él lo reparte</td><td>Le das toda la plata a un encargado y él decide a quién mandarla</td><td>Cuando ya sé qué funciona y quiero que Meta empuje lo mejor. La uso para escalar: ahí van los que ya vendieron cerca de 10 veces. Para probar, siempre ABO</td></tr>
     </tbody>
   </table></div>
 
@@ -723,8 +730,8 @@ Abajo va también el texto completo, por si no podés abrir el enlace. Quiero qu
   <div class="tw"><table>
     <thead><tr><th>Estructura</th><th>Qué es</th><th>Cuándo la uso</th></tr></thead>
     <tbody>
-      <tr><td>1 · 5 · 1</td><td>1 campaña madre, 5 conjuntos, 1 anuncio en cada uno. En ABO, a 7 dólares por día cada conjunto (o el equivalente en tu moneda)</td><td><b>Para probar.</b> Es mi campaña de siempre: cinco anuncios compitiendo en igualdad</td></tr>
-      <tr><td>1 · 1 · 1</td><td>1 campaña, 1 conjunto, 1 anuncio: el ganador solo, con su propia plata</td><td><b>Para escalar.</b> Es la que más uso: saco al ganador de la prueba y le subo de a poco</td></tr>
+      <tr><td>1 · 5 · 1</td><td>1 campaña madre, 5 conjuntos, 1 anuncio en cada uno. En ABO, a 5 dólares por día cada conjunto (o el equivalente en tu moneda)</td><td><b>Para probar.</b> Es mi campaña de siempre: cinco anuncios compitiendo en igualdad</td></tr>
+      <tr><td>1 · 1 · 1</td><td>1 campaña, 1 conjunto, 1 anuncio. En la prueba, cada conjunto es así: un anuncio solo con su plata</td><td>Para darle plata propia a un ganador mientras junta ventas</td></tr>
     </tbody>
   </table></div>
 
@@ -740,6 +747,7 @@ Abajo va también el texto completo, por si no podés abrir el enlace. Quiero qu
     </tbody>
   </table></div>
   <p class="ojo"><b>El error que más plata cuesta:</b> prender los anuncios sin el token cargado. La tienda cobra, pero Meta no se entera de las ventas y aprende a ciegas. Primero la compra de prueba registrada, después los anuncios.</p>
+  <p class="tip"><b>A mí me pasó, ya con experiencia:</b> abrí dos tiendas nuevas y sus campañas corrieron uno o dos días sin que Meta viera una sola compra. Los píxeles estaban, pero sin token. Desde entonces, antes de prender cualquier campaña le pido a Claude: <b>«revisá que cada píxel de esta tienda diga "con token"»</b>. Si uno dice «sin token», no se prende nada hasta que lo pego.</p>
   <h2 style="margin-top:14px">Mi campaña de prueba, campo por campo</h2>
   <p class="sub">Es la 1 · 5 · 1 de arriba. Así queda cargada cada casilla del Administrador de anuncios. Claude la arma en pausa con estos mismos valores y vos la revisás.</p>
   <div class="tw"><table>
@@ -747,9 +755,9 @@ Abajo va también el texto completo, por si no podés abrir el enlace. Quiero qu
     <tbody>
       <tr><td>Objetivo de la campaña</td><td>Ventas</td><td>Para que Meta busque compradoras, no curiosas</td></tr>
       <tr><td>Presupuesto</td><td>En cada conjunto (ABO), no en la campaña</td><td>Así los cinco anuncios reciben lo mismo y la comparación es justa</td></tr>
-      <tr><td>Monto por conjunto</td><td>7 dólares por día (o el equivalente en tu moneda)</td><td>Alcanza para saber si un anuncio vende sin arriesgar de más</td></tr>
+      <tr><td>Monto por conjunto</td><td>5 dólares por día (o el equivalente en tu moneda)</td><td>Alcanza para saber si un anuncio vende sin arriesgar de más</td></tr>
       <tr><td>Evento de conversión</td><td>Compra, con tu píxel</td><td>Meta optimiza por lo que le pedís: si le pedís visitas, trae visitas</td></tr>
-      <tr><td>Público</td><td>Los países donde se habla tu idioma, con el idioma como filtro. Sin edad, sin género, sin intereses</td><td>Público abierto: el anuncio encuentra solo a su gente. En francés, por ejemplo, va a Francia, Bélgica, Suiza, Luxemburgo, Mónaco y Quebec. Con el español elijo solo los países donde más vendo</td></tr>
+      <tr><td>Público</td><td>Tu idioma como filtro y la región entera, nunca un solo país. Sin edad, sin género, sin intereses</td><td>Español: Sudamérica, Centroamérica, Norteamérica, Caribe y Europa. Inglés: Europa y Norteamérica. Francés: Europa y Canadá. Otros idiomas: Europa. Recién a los 2 meses se prueban campañas apuntadas a los mejores países</td></tr>
       <tr><td>Ubicaciones</td><td>Automáticas</td><td>Meta reparte donde sale más barato</td></tr>
       <tr><td>Anuncios por conjunto</td><td>Uno solo</td><td>Si hay dos, no sabés cuál vendió</td></tr>
       <tr><td>Fecha de inicio</td><td>Mañana a las 00:00</td><td>Un anuncio que arranca a mitad del día gasta mal su primer día</td></tr>
@@ -761,7 +769,7 @@ Abajo va también el texto completo, por si no podés abrir el enlace. Quiero qu
   <div class="tw"><table>
     <thead><tr><th>Cómo nombro</th><th>Ejemplo</th><th>Para qué</th></tr></thead>
     <tbody>
-      <tr><td>La campaña</td><td>PRUEBA · país · producto</td><td>Hay una sola campaña de prueba por producto. Las tandas nuevas entran ahí</td></tr>
+      <tr><td>La campaña</td><td>PRUEBA · idioma · producto</td><td>Hay una sola campaña de prueba por producto. Las tandas nuevas y las renovaciones entran ahí, como conjuntos nuevos. Nunca una campaña aparte de «nuevos» o de «renovaciones»</td></tr>
       <tr><td>Cada conjunto y su anuncio</td><td>A1 15-11, A2 15-11…</td><td>Letra de la tanda, número del anuncio y fecha de salida. A simple vista sabés cuánto lleva corriendo</td></tr>
       <tr><td>Las renovaciones</td><td>R1 A3 17-11</td><td>R de renovación, de qué anuncio sale y la fecha</td></tr>
       <tr><td>Lo que nunca va en un nombre</td><td>Palabras de salud, plata, religión o política</td><td>Meta las lee y puede frenar la cuenta</td></tr>
@@ -775,7 +783,7 @@ Abajo va también el texto completo, por si no podés abrir el enlace. Quiero qu
       <tr><td>Ventas cobradas</td><td>Las compras que entraron de verdad</td><td>En la tienda, no en Meta</td><td>Es el único que decide. Meta a veces cuenta ventas que no se cobraron</td></tr>
       <tr><td>Gasto</td><td>Lo que salió en anuncios</td><td>En Meta</td><td>Contra esto se compara todo</td></tr>
       <tr><td>Costo por venta</td><td>Gasto dividido por ventas</td><td>Lo calcula Claude</td><td>Tiene que quedar por debajo de tu punto de empate</td></tr>
-      <tr><td>Retorno</td><td>Cobrado dividido por gastado</td><td>Lo calcula Claude</td><td>Más de 2 con 4 ventas o más: ganador</td></tr>
+      <tr><td>Retorno</td><td>Cobrado dividido por gastado</td><td>Lo calcula Claude</td><td>Más de 2 con 4 ventas o más: ganador. Con cerca de 10 ventas, se escala en grande</td></tr>
       <tr><td>Cobrado por venta</td><td>Todo lo cobrado, con los extras, dividido por las ventas</td><td>En la tienda</td><td>Si sube, podés pagar más por cada venta. Ahí está la ganancia</td></tr>
       <tr><td>Visitas a la página y al checkout</td><td>Cuánta gente llega y cuánta pasa a pagar</td><td>En la tienda</td><td>Mucha visita y poco checkout: falla la página. Mucho checkout y poca venta: falla el pago</td></tr>
       <tr><td>Pagos fallados</td><td>Compras que no pasaron</td><td>En la tienda</td><td>Si son muchos, primero se arregla el cobro y después se escala</td></tr>
@@ -788,13 +796,15 @@ Abajo va también el texto completo, por si no podés abrir el enlace. Quiero qu
   <div class="tw"><table>
     <thead><tr><th>Lo que veo</th><th>Qué hago</th></tr></thead>
     <tbody>
-      <tr><td>Gastó la mitad del precio del producto y no vendió</td><td>Se apaga</td></tr>
+      <tr><td>El conjunto gastó 15 dólares y no vendió</td><td>Se apaga</td></tr>
+      <tr><td>Un idioma o mercado nuevo gastó 50 dólares sin una venta</td><td>Se apaga todo ese mercado</td></tr>
       <tr><td>Tiene 1 venta</td><td>Se espera. No se decide con una sola venta</td></tr>
       <tr><td>Tiene 2 o 3 ventas</td><td>Va bien, se deja correr</td></tr>
       <tr><td>4 ventas o más, pero lo cobrado no llega al doble del gasto</td><td>Vende caro: se deja, no se escala</td></tr>
-      <tr><td>4 ventas o más y lo cobrado supera el doble del gasto</td><td>Ganador: se renueva y se escala</td></tr>
+      <tr><td>4 ventas o más y lo cobrado supera el doble del gasto</td><td>Ganador: se renueva y se le sube de a 20 o 30 %</td></tr>
+      <tr><td>Cerca de 10 ventas y lo cobrado duplica el gasto</td><td>Pasa a la campaña de escala: CBO con tope de costo</td></tr>
       <tr><td>Mucho gasto y cero ventas en toda la campaña</td><td>Antes de culpar al anuncio, se revisa el píxel y el checkout</td></tr>
-      <tr><td>Venía vendiendo y tuvo un día flojo</td><td>No se toca: se mira hoy más los 4 días anteriores</td></tr>
+      <tr><td>Venía vendiendo y tuvo un día flojo</td><td>No se toca: se miran los últimos 3, 7 y 15 días</td></tr>
     </tbody>
   </table></div>
   <p class="tip"><b>Los primeros 3 días solo se aplica la regla de apagar.</b> Nada más se toca: ni presupuesto, ni texto, ni público. Cada cambio reinicia el aprendizaje del anuncio.</p>
@@ -804,7 +814,7 @@ Abajo va también el texto completo, por si no podés abrir el enlace. Quiero qu
     <tbody>
       <tr><td>A la mañana</td><td>«Buen día»: lee el tablero, cruza lo cobrado con lo gastado y propone qué apagar</td><td>10 minutos</td></tr>
       <tr><td>A la mañana</td><td>La tanda nueva de anuncios, cuando toca renovar</td><td>20 minutos de revisar</td></tr>
-      <tr><td>En la hora en que compra cada país</td><td>El plan de escala: dónde subir y dónde no</td><td>5 minutos</td></tr>
+      <tr><td>En la hora en que compran</td><td>El plan de escala: dónde subir y dónde no</td><td>5 minutos</td></tr>
       <tr><td>A la noche</td><td>«Guardá»: anota en el cerebro lo que pasó y lo que se decidió</td><td>2 minutos</td></tr>
     </tbody>
   </table></div>
@@ -815,10 +825,10 @@ Abajo va también el texto completo, por si no podés abrir el enlace. Quiero qu
     <thead><tr><th>Forma</th><th>En simple</th><th>Cuidado</th></tr></thead>
     <tbody>
       <tr><td>Subirle al ganador</td><td>Más presupuesto al anuncio que vende, de a 20 o 30 % por vez</td><td>Si subís de golpe, se desordena</td></tr>
-      <tr><td>Darle campaña propia</td><td>Sacás al ganador a una 1 · 1 · 1</td><td>Solo con un ganador de verdad</td></tr>
+      <tr><td>Campaña de escala</td><td>Los ganadores juntos en una CBO con tope de costo (lo que venís pagando por venta). Presupuesto alto y el tope se sube de a poco</td><td>No se apagan en la prueba. Una de prueba y una de escala por idioma</td></tr>
       <tr><td>Renovarlo</td><td>Versiones nuevas del ganador, con un solo cambio</td><td>Sin tocar el original</td></tr>
-      <tr><td>Por horario</td><td>Subir en la hora en que tu país compra</td><td>Solo si hoy hubo venta</td></tr>
-      <tr><td>Abrir otro país</td><td>El mismo producto en otro idioma</td><td>Es la que más crece y la que más trabajo lleva</td></tr>
+      <tr><td>Por horario</td><td>Subir en la hora en que te compran</td><td>Solo si hoy hubo venta</td></tr>
+      <tr><td>Abrir otro idioma</td><td>El mismo producto traducido. 10 anuncios ganadores a 5 dólares cada uno: 5 primero y 5 al cuarto día. Gasta hasta 50 por día</td></tr><tr><td>Subnichos</td><td>De 3 a 5 versiones de la oferta ganadora para públicos más precisos</td><td>Es la que más crece y la que más trabajo lleva</td></tr>
     </tbody>
   </table></div>
   <p class="tip"><b>No lo hacés a mano.</b> Le pedís el plan a Claude con el pedido de más abajo, lo mirás y aprobás. Él no cambia ningún presupuesto sin tu OK.</p>
@@ -828,21 +838,22 @@ Abajo va también el texto completo, por si no podés abrir el enlace. Quiero qu
   <figure class="vid"><video controls preload="metadata" src="videos/video-8.mp4"></video><figcaption><b>Video 8 · El plan de escala.</b></figcaption></figure>
   <div class="motors">
     <div class="motor"><small>Cada 48 horas al empezar, después todos los días</small><h3>Renovar lo que ya vende</h3><p>De cada anuncio ganador sale una versión nueva: el mismo anuncio con un solo cambio (gancho, titular o primera imagen).</p></div>
-    <div class="motor"><small>Todos los días</small><h3>Escalar con un plan escrito</h3><p>El presupuesto sube solo donde hubo venta hoy, y en la hora en que ese país compra. Nunca a ojo.</p></div>
-    <div class="motor"><small>Cada 2 o 3 días</small><h3>Abrir un mercado nuevo</h3><p>Un país más con el mismo producto. Si en pocos días no vende, se apaga y se pasa al siguiente.</p></div>
+    <div class="motor"><small>Todos los días</small><h3>Escalar con un plan escrito</h3><p>El presupuesto sube solo donde hubo venta hoy, y en la hora en que te compran. Nunca a ojo.</p></div>
+    <div class="motor"><small>Cada 2 o 3 días</small><h3>Abrir un mercado nuevo</h3><p>Un idioma más con el mismo producto. Si gasta 50 dólares sin vender, se apaga y se pasa al siguiente.</p></div>
   </div>
   <div class="tw"><table>
     <thead><tr><th>Situación</th><th>Qué hacés</th></tr></thead>
     <tbody>
       <tr><td>4 o más ventas cobradas y vuelve más del doble de lo gastado</td><td>Es ganador: se renueva todos los días</td></tr>
-      <tr><td>El país vendió hoy y viene vendiendo los últimos 4 días</td><td>Se le sube presupuesto en su hora pico</td></tr>
-      <tr><td>El país no vendió hoy</td><td>No se escala, aunque ayer haya ido bien</td></tr>
-      <tr><td>País nuevo que gasta y no vende en pocos días</td><td>Se apaga y se abre el siguiente</td></tr>
-      <tr><td>El país vende, pero dos semanas seguidas lo cobrado apenas cubre lo gastado</td><td>Se apaga igual: con las comisiones, perdés. Y apagar es apagar todo: anuncios, mails automáticos y un aviso a las compradoras con su acceso</td></tr>
+      <tr><td>El idioma vendió hoy y viene vendiendo los últimos 4 días</td><td>Se le sube presupuesto en su hora pico</td></tr>
+      <tr><td>El idioma no vendió hoy</td><td>No se escala, aunque ayer haya ido bien</td></tr>
+      <tr><td>Viene cayendo hace una semana</td><td>Un conjunto con 3 anuncios nuevos cada día, una semana. Si no levanta, se apaga</td></tr>
+      <tr><td>Idioma nuevo que gastó 50 dólares sin vender</td><td>Se apaga y se abre el siguiente</td></tr>
+      <tr><td>El idioma vende, pero dos semanas seguidas lo cobrado apenas cubre lo gastado</td><td>Se apaga igual: con las comisiones, perdés. Y apagar es apagar todo: anuncios, mails automáticos y un aviso a las compradoras con su acceso</td></tr>
     </tbody>
   </table></div>
   <div class="prompt"><div class="ph"><span>Pedido · plan de escala del día</span><button class="btn" data-copy="pEsc">Copiar</button></div>
-<pre id="pEsc">Armá mi plan de escala de hoy en una tabla, por país: ventas cobradas hoy y en los 4 días anteriores, gasto, y qué propones (subir, mantener, bajar o apagar) con el motivo. Usá lo cobrado en la tienda, no lo que dice el panel de anuncios. No cambies ningún presupuesto sin mi OK.</pre></div>
+<pre id="pEsc">Armá mi plan de escala de hoy en una tabla, por idioma: ventas cobradas hoy y en los 4 días anteriores, gasto, y qué propones (subir, mantener, bajar o apagar) con el motivo. Usá lo cobrado en la tienda, no lo que dice el panel de anuncios. No cambies ningún presupuesto sin mi OK.</pre></div>
 </section>
 
 <!-- 3 -->
@@ -889,11 +900,46 @@ No prendas ninguna campaña ni gastes nada sin que yo lo apruebe.</pre></div>
   <p>El paso a paso completo, pantalla por pantalla, está en tu kit: <b>GUIA-OTRO-IDIOMA.md</b>. Tu Claude ya lo tiene.</p>
 </section>
 
+<section class="parte" id="mas">
+  <p class="pnum">Lo último que aprendimos</p>
+  <h2>Lo que se suma cuando ya vendés</h2>
+  <p class="sub">Tu Claude ya tiene todo esto. Pedíselo con tus palabras.</p>
+  <h3>Precio y extras</h3>
+  <div class="tw"><table>
+    <tbody>
+      <tr><td>Precio de entrada</td><td>Nunca menos de 15 dólares. Lo ideal: entre 19 y 27, mostrado en la moneda de cada país</td></tr>
+      <tr><td>Extras en el checkout</td><td>Con el tiempo, de 7 a 10 chicos y relacionados, con un botón «quiero todos». Ninguno viene marcado de antes</td></tr>
+      <tr><td>Después de pagar</td><td>Un complemento para la misma persona</td></tr>
+      <tr><td>Un reclamo</td><td>Devolver la plata antes que pelearlo</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Tu app de entrega</h3>
+  <p>En vez de mandar un PDF suelto, tu clienta entra con su mail y ve lo que compró. Escribile a Claude <b>«armá mi app»</b>.</p>
+  <h3>Venderle a quien ya compró</h3>
+  <div class="tw"><table>
+    <tbody>
+      <tr><td>En la app</td><td>Lo que no compró aparece con candado y su botón</td></tr>
+      <tr><td>Por mail</td><td>Primero algo útil, después la oferta. Claude lo redacta y vos lo enviás</td></tr>
+      <tr><td>Reseñas</td><td>Pedilas de verdad. Nunca se inventan</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Carruseles que enseñan</h3>
+  <p>Para crecer sin pagar anuncios: cada lámina da un paso concreto para hacer hoy. La última pide una sola cosa (guardar, comentar una palabra o seguirte).</p>
+  <h3>¿Cuándo dejo un producto?</h3>
+  <div class="tw"><table>
+    <tbody>
+      <tr><td>Antes de 30 anuncios probados</td><td>No se abandona. Se sigue probando</td></tr>
+      <tr><td>Mucho clic y poca venta</td><td>Se mira la página, el checkout, la oferta y el cobro</td></tr>
+      <tr><td>30 a 40 anuncios y a pérdida</td><td>Primero se cambia la oferta. Recién después, el producto</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
 <section class="parte" id="bonos">
   <p class="pnum">Incluido</p>
   <h2>Bonos adicionales</h2>
   <div class="bonos">
-    <a class="bono" href="bonos/mapa-de-paises.html"><small>Bono 1 · abrir</small><h4>Mapa de países</h4><p>Mi ranking de los 13 países que probé, cómo cobrar afuera sin empresa en Estados Unidos y un semáforo de seis preguntas para decidir si abrís un país.</p></a>
+    <a class="bono" href="bonos/mapa-de-paises.html"><small>Bono 1 · abrir</small><h4>Mapa de países</h4><p>Mi ranking de los 16 países que probé, cómo cobrar afuera sin empresa en Estados Unidos y un semáforo de seis preguntas para decidir si abrís un país.</p></a>
     <a class="bono" href="bonos/tipos-de-anuncio.html"><small>Bono 2 · abrir</small><h4>Los tipos de anuncio</h4><p>14 formas de mostrar tu producto: pregunta grande, la lista, recorrido por dentro, voz en off, historia y más. Con cuándo usar cada una y el pedido para Claude.</p></a>
     <a class="bono" href="bonos/calculadora.html"><small>Bono 3 · abrir</small><h4>Calculadora de números</h4><p>Costo por venta, punto de empate y cuándo cortar.</p></a>
     <a class="bono" href="bonos/que-hago-si.html"><small>Bono 4 · abrir</small><h4>«Qué hago si…» ampliado</h4><p>24 problemas del camino, con su salida y lo que le decís a Claude. Con buscador.</p></a>
@@ -959,7 +1005,7 @@ const E=[
   "Armá conmigo el producto: un [ebook o kit] en PDF sobre [TEMA] para [CLIENTA]. Proponeme 3 nombres, el índice y el precio de entrada. Después escribilo completo y generá el PDF. Para la portada, escribime el pedido de imagen para pegar en ChatGPT.",
   "abriste el PDF y lo leíste de punta a punta"],
  ["La tienda","Creás la cuenta, cargás el cobro y aprobás cada cambio","Crea el producto, el checkout, y la entrega por mail",
-  "Creá mi tienda en [PLATAFORMA] con este producto: nombre, precio [X] en [MONEDA] y entrega automática por mail con el enlace al PDF. Por ahora sin ofertas extra: esas se suman en el escalón 11. Mostrame cada cambio antes de aplicarlo.",
+  "Creá mi tienda en [PLATAFORMA] con este producto: nombre, precio [X] en [MONEDA] y entrega automática por mail con el enlace al PDF. Cada producto con su portada (nada de la imagen que viene por defecto) y un checkout que pida solo el mail: sin nombre, apellido ni teléfono. Por ahora sin ofertas extra: esas se suman en el escalón 11. Mostrame cada cambio antes de aplicarlo.",
   "hiciste una compra de prueba y te llegó el producto"],
  ["La landing","La leés en tu celular","Escribe una página corta con los dolores arriba y la revisa a ancho de celular",
   "Escribí una landing corta (300 a 800 palabras) para [PRODUCTO]. Los dolores de la clienta van arriba. Sin precio a la vista: aparece en el checkout. Sin testimonios inventados ni promesas de resultado. Publicala en mi tienda con mi OK y pasame el enlace. Después revisala a ancho de celular y decime qué se ve mal.",
@@ -971,10 +1017,10 @@ const E=[
   "Haceme 5 anuncios para [PRODUCTO], cada uno con un ángulo distinto: precio, negocio, deseo, capacidad e identidad. Para cada uno dame el texto, el titular y el pedido de imagen para ChatGPT usando la tapa real del producto. Antes de darlos por buenos, revisá la ortografía y que no prometan resultados.",
   "tenés 5 anuncios revisados, con la tapa real del producto"],
  ["Campaña de prueba","La revisás y la prendés vos","Arma la campaña en pausa con todo configurado",
-  "Creá una campaña de ventas con la campaña en pausa y los conjuntos y anuncios activos adentro: 5 conjuntos de 7 USD por día cada uno (presupuesto por conjunto, no por campaña), un anuncio por conjunto, país [PAÍS], idioma [IDIOMA], sin filtro de edad ni género, con inicio mañana a las 00:00. Ponele la fecha al nombre de cada conjunto. No la actives: la prendo yo.",
+  "Creá una campaña de ventas con la campaña en pausa y los conjuntos y anuncios activos adentro: 5 conjuntos de 5 USD por día cada uno (presupuesto por conjunto, no por campaña), un anuncio por conjunto, idioma [IDIOMA] y la región entera donde se habla (no un solo país), sin filtro de edad, género ni intereses, con inicio mañana a las 00:00. Ponele la fecha al nombre de cada conjunto. No la actives: la prendo yo. Antes, abrí mi checkout público y mostrame con un semáforo que pida solo el mail, que se vean los medios de pago y que la entrega esté cargada.",
   "la campaña está creada, la revisaste y la prendiste"],
  ["Leer y cortar","Decidís qué se apaga","Te muestra cada mañana qué gastó y qué vendió cada anuncio",
-  "Mostrame en una tabla, por anuncio: gastado, ventas cobradas en la tienda y costo por venta. Decime cuáles apagar con esta regla: si gastó la mitad del precio del producto sin vender, se apaga. No decidas nada con una sola venta.",
+  "Mostrame en una tabla, por anuncio: gastado, ventas cobradas en la tienda y costo por venta. Decime cuáles apagar con esta regla: si gastó 15 dólares sin vender, se apaga. No decidas nada con una sola venta.",
   "apagaste tu primer anuncio con criterio, a los 3 días"],
  ["Renovar cada 48 horas","Generás las imágenes y aprobás","Saca versiones nuevas del anuncio que mejor va",
   "Del anuncio que mejor va, haceme 2 versiones nuevas cambiando una sola cosa en cada una (gancho, titular o primera imagen). Sumale 1 anuncio con un ángulo nuevo. Dejalos en pausa para mañana a las 00:00.",
@@ -982,42 +1028,45 @@ const E=[
  ["Primer ganador: subir lo que deja cada venta","Aprobás la oferta","Arma la oferta que aparece después de la compra",
   "Tengo un ganador (4 o más ventas cobradas y vuelve más del doble de lo gastado). Proponeme un extra chico para el checkout, a un tercio del precio o menos, y una oferta después de la compra que sea «más de lo mismo» a 1,4 veces el precio, con su versión a mitad de precio si la rechazan. Armala en la tienda y mostramela antes de activarla.",
   "la oferta está activa, la viste aparecer en una compra de prueba y la mediste 7 días"],
- ["Escalar y recuperar ventas","Aprobás subidas y mails","Detecta la hora en que compra tu país y redacta los mails de recuperación",
-  "Mirá a qué hora compra mi país en los últimos 7 días. Si hoy hubo ventas, proponé subir el presupuesto del ganador en esa franja. Aparte, listá los pagos rechazados de esta semana y redactá un mail corto para recuperarlos. No cambies presupuestos ni envíes nada sin mi OK.",
+ ["Escalar y recuperar ventas","Aprobás subidas y mails","Detecta la hora en que te compran y redacta los mails de recuperación",
+  "Mirá a qué hora me compran en los últimos 7 días. Si hoy hubo ventas, proponé subir el presupuesto del ganador en esa franja. Aparte, listá los pagos rechazados de esta semana y redactá un mail corto para recuperarlos. No cambies presupuestos ni envíes nada sin mi OK.",
   "llevás 7 días seguidos sobre tu meta: seguís con la Parte 2, el plan para crecer"]
 ];
 const D=[
- {s:["Antes, una sola vez: Claude necesita poder usar tu Chrome. Pedile «ayudame a conectar Chrome» y seguí sus pasos. Para probar, escribile «abrí google.com»: si la abre, ya está.","Abrí un chat nuevo en Claude (pestaña Code) y pegá el pedido. Cambiá lo que está entre corchetes por tu nicho y tu país.","Claude abre la Biblioteca de Anuncios en Chrome y busca. Tarda unos minutos: dejalo trabajar.","Te devuelve una tabla con 5 ofertas. Mirá dos columnas: cuántos anunciantes distintos hay y cuántos días lleva el anuncio más viejo.","Si querés verlas con tus ojos: entrá a facebook.com/ads/library, elegí el país, «Todos los anuncios», y escribí la palabra.","Elegí una y decile: «me quedo con la número 3»."],
+ {s:["Antes, una sola vez: Claude necesita poder usar tu Chrome. Pedile «ayudame a conectar Chrome» y seguí sus pasos. Para probar, escribile «abrí google.com»: si la abre, ya está.","Abrí un chat nuevo en Claude (pestaña Code) y escribile «seguimos». Te va a preguntar tu nicho y tu país.","Claude abre la Biblioteca de Anuncios en Chrome y busca. Tarda unos minutos: dejalo trabajar.","Te devuelve una tabla con 5 ofertas. Mirá dos columnas: cuántos anunciantes distintos hay y cuántos días lleva el anuncio más viejo.","Si querés verlas con tus ojos: entrá a facebook.com/ads/library, elegí el país, «Todos los anuncios», y escribí la palabra.","Elegí una y decile: «me quedo con la número 3»."],
   e:"elegir lo que te gusta a vos en vez de lo que ya se está vendiendo."},
- {s:["En la tabla del escalón anterior, cada oferta tiene su enlace. Copialo.","Pegá el pedido con ese enlace en el lugar de los corchetes.","Claude abre la página, la recorre hasta el botón de compra y mira qué ofrece al pagar.","Te devuelve qué vende, a cuánto, qué extras ofrece y en qué orden está armada la página.","Para que no se pierda, decile: «guardá esto en el cerebro»."],
+ {s:["En la tabla del escalón anterior, cada oferta tiene su enlace. Copialo.","Escribile «seguimos» y pegale ese enlace.","Claude abre la página, la recorre hasta el botón de compra y mira qué ofrece al pagar.","Te devuelve qué vende, a cuánto, qué extras ofrece y en qué orden está armada la página.","Para que no se pierda, decile: «guardá esto en el cerebro»."],
   e:"copiar textos o imágenes. Se toma el orden de la página, nunca el contenido."},
- {s:["Pegá el pedido con tu tema y a quién va dirigido.","Elegí uno de los 3 nombres y confirmá el precio.","Claude escribe todo y te deja un PDF en tu carpeta. Te dice dónde quedó.","Abrilo y leelo entero. Lo que no te guste, decíselo en simple: «el capítulo 2 hacelo más corto».","Para la portada: copiá el pedido de imagen que te da, pegalo en ChatGPT, bajá la imagen y decile a Claude dónde la guardaste."],
+ {s:["Escribile «seguimos» y contale tu tema y a quién va dirigido.","Elegí uno de los 3 nombres y confirmá el precio.","Claude escribe todo y te deja un PDF en tu carpeta. Te dice dónde quedó.","Abrilo y leelo entero. Lo que no te guste, decíselo en simple: «el capítulo 2 hacelo más corto».","Para la portada: copiá el pedido de imagen que te da, pegalo en ChatGPT, bajá la imagen y decile a Claude dónde la guardaste."],
   e:"dar por bueno un PDF sin haberlo leído."},
- {s:["Creá tu cuenta en la plataforma de venta. Esto lo hacés vos.","Conectá el cobro desde el panel de la tienda. Claude te pasa el enlace y los pasos; las claves las escribís vos. La aprobación del cobro puede tardar de minutos a varios días: empezala el mismo día que elegís tu producto.","Pegá el pedido. Claude te muestra cada cambio antes de hacerlo: leé y aprobá.","Pedile que suba el PDF a Drive y cargue el enlace como entrega del producto.","Hacé una compra de prueba con tu propio mail y fijate que te llegue el producto. Pagás de verdad, con tu tarjeta, y después te lo devolvés desde la tienda: Claude te dice dónde."],
+ {s:["Creá tu cuenta en la plataforma de venta. Esto lo hacés vos.","Conectá el cobro desde el panel de la tienda. Claude te pasa el enlace y los pasos; las claves las escribís vos. La aprobación del cobro puede tardar de minutos a varios días: empezala el mismo día que elegís tu producto.","Escribile «seguimos». Claude te muestra cada cambio antes de hacerlo: leé y aprobá.","Pedile que suba el PDF a Drive y cargue el enlace como entrega del producto.","Hacé una compra de prueba con tu propio mail y fijate que te llegue el producto. Pagás de verdad, con tu tarjeta, y después te lo devolvés desde la tienda: Claude te dice dónde."],
   e:"salir a vender sin haber comprado vos primero."},
- {s:["Pegá el pedido con el nombre de tu producto.","Claude escribe la página y te la muestra. Pedile cambios con tus palabras.","Cuando te guste, dale el OK para que la publique en tu tienda. Pedile el enlace y abrila en tu celular. Leela entera, de arriba abajo.","Tocá el botón de compra: tiene que llevarte al checkout."],
+ {s:["Escribile «seguimos». Claude ya sabe cuál es tu producto.","Claude escribe la página y te la muestra. Pedile cambios con tus palabras.","Cuando te guste, dale el OK para que la publique en tu tienda. Pedile el enlace y abrila en tu celular. Leela entera, de arriba abajo.","Tocá el botón de compra: tiene que llevarte al checkout."],
   e:"revisar solo en la computadora. Casi todas las compras se hacen desde el celular."},
- {s:["Pegá el pedido. Claude te prepara el nombre, los textos y dos imágenes distintas.","Creá la página en Facebook siguiendo sus indicaciones, un paso por vez.","Creá tu cuenta publicitaria: entrá a business.facebook.com, creá la cuenta publicitaria, elegí dólares como moneda y la zona horaria de donde vivís. Elegilas con cuidado: después no se cambian. Todavía sin tarjeta: esa va en el escalón 8. Si te perdés, mandale a Claude una captura de tu pantalla y te guía.","Meta puede tardar en habilitar una cuenta nueva o pedirte que verifiques tus datos. Es normal: hacelo con tus datos reales.","Dale a Claude la llave de Meta Ads (está explicado en el paso 0.7).","Pedile que cree el píxel y te diga dónde sacar el token (también está en el paso 0.7).","Pegá el token en tu tienda y avisale: «ya lo pegué».","Claude entra a tu página de venta y comprueba que el píxel registra la visita.","Hacé otra compra de prueba y pedile que confirme que Meta la registró como Compra. Sin eso, no se pasa al escalón 7."],
+ {s:["Escribile «seguimos». Claude te prepara el nombre, los textos y dos imágenes distintas.","Creá la página en Facebook siguiendo sus indicaciones, un paso por vez.","Creá tu cuenta publicitaria: entrá a business.facebook.com, creá la cuenta publicitaria, elegí dólares como moneda y la zona horaria de donde vivís. Elegilas con cuidado: después no se cambian. Todavía sin tarjeta: esa va en el escalón 8. Si te perdés, mandale a Claude una captura de tu pantalla y te guía.","Meta puede tardar en habilitar una cuenta nueva o pedirte que verifiques tus datos. Es normal: hacelo con tus datos reales.","Dale a Claude la llave de Meta Ads (está explicado en el paso 0.7).","Pedile que cree el píxel y te diga dónde sacar el token (también está en el paso 0.7).","Pegá el token en tu tienda y avisale: «ya lo pegué».","Claude entra a tu página de venta y comprueba que el píxel registra la visita.","Hacé otra compra de prueba y pedile que confirme que Meta la registró como Compra. Sin eso, no se pasa al escalón 7."],
   e:"saltearse el token. Sin él, Meta se pierde parte de las compras y el anuncio aprende peor."},
- {s:["Pegá el pedido con el nombre de tu producto.","Recibís 5 anuncios. Cada uno trae texto, titular y un pedido de imagen.","Abrí ChatGPT, adjuntá la tapa de tu producto y pegá el primer pedido de imagen. Repetí con los otros 4.","Mirá cada imagen en grande: buscá letras raras o palabras mal escritas. Si hay, pedila de nuevo.","Guardá las 5 en una carpeta y decile a Claude cuál es."],
+ {s:["Escribile «seguimos». Claude ya sabe cuál es tu producto.","Recibís 5 anuncios. Cada uno trae texto, titular y un pedido de imagen.","Abrí ChatGPT, adjuntá la tapa de tu producto y pegá el primer pedido de imagen. Repetí con los otros 4.","Mirá cada imagen en grande: buscá letras raras o palabras mal escritas. Si hay, pedila de nuevo.","Guardá las 5 en una carpeta y decile a Claude cuál es."],
   e:"usar una imagen donde se ve un producto que no es el tuyo."},
- {s:["Antes de nada: esta campaña gasta 35 dólares por día en total. Tené apartado lo de 4 días.","Cargá tu tarjeta en la cuenta publicitaria de Meta. Esto lo hacés vos.","Pegá el pedido con tu país y tu idioma.","Claude sube las imágenes y arma todo con la campaña en pausa. Te muestra un resumen de lo que creó.","Entrá al Administrador de anuncios y mirá que estén los 5 conjuntos, cada uno con su anuncio.","Cuando estés conforme, prendé el interruptor de la campaña. Es el único apagado: los conjuntos y los anuncios de adentro ya están activos. Ese clic es tuyo. Como tiene fecha de inicio, empieza a gastar recién a las 00:00."],
+ {s:["Antes de nada: esta campaña gasta 25 dólares por día en total. Tené apartado lo de 4 días.","Cargá tu tarjeta en la cuenta publicitaria de Meta. Esto lo hacés vos.","Escribile «seguimos» y decile en qué idioma vendés.","Claude sube las imágenes y arma todo con la campaña en pausa. Te muestra un resumen de lo que creó.","Entrá al Administrador de anuncios y mirá que estén los 5 conjuntos, cada uno con su anuncio.","Cuando estés conforme, prendé el interruptor de la campaña. Es el único apagado: los conjuntos y los anuncios de adentro ya están activos. Ese clic es tuyo. Como tiene fecha de inicio, empieza a gastar recién a las 00:00."],
   e:"prender a mitad del día. Dejala para que arranque sola a las 00:00."},
- {s:["Cada mañana, pegá el pedido.","Mirá la tabla: gastado, ventas cobradas y costo por venta de cada anuncio.","Aplicá la regla: si gastó la mitad del precio de tu producto y no vendió, se apaga.","Decile «apagá el anuncio 4» y confirmá.","Los primeros 3 días no toques nada más que eso."],
+ {s:["Cada mañana, escribile «buen día».","Mirá la tabla: gastado, ventas cobradas y costo por venta de cada anuncio.","Aplicá la regla: si gastó 15 dólares y no vendió, se apaga.","Decile «apagá el anuncio 4» y confirmá.","Los primeros 3 días no toques nada más que eso."],
   e:"apagar todo el primer día por nervios, o agrandarse con una sola venta."},
- {s:["Cada 2 días, pegá el pedido.","Generá las imágenes nuevas en ChatGPT, igual que en el escalón 7.","Claude las sube en conjuntos nuevos, en pausa, para las 00:00.","Revisá y prendé."],
+ {s:["Cada 2 días, escribile «renovemos».","Generá las imágenes nuevas en ChatGPT, igual que en el escalón 7.","Claude las sube en conjuntos nuevos, en pausa, para las 00:00.","Revisá y prendé."],
   e:"cambiar todo a la vez. Si cambiás una sola cosa, sabés qué fue lo que funcionó."},
- {s:["Confirmá que tenés un ganador: 4 o más ventas cobradas y vuelve más del doble de lo gastado.","Pegá el pedido.","Claude te propone la oferta. El precio final lo elegís vos.","La arma en la tienda y te la muestra antes de activarla.","Hacé una compra de prueba para verla aparecer después de pagar."],
+ {s:["Confirmá que tenés un ganador: 4 o más ventas cobradas y vuelve más del doble de lo gastado.","Escribile «seguimos».","Claude te propone la oferta. El precio final lo elegís vos.","La arma en la tienda y te la muestra antes de activarla.","Hacé una compra de prueba para verla aparecer después de pagar."],
   e:"armar ofertas extra antes de tener un ganador."},
- {s:["Pegá el pedido.","Claude te muestra a qué hora compra tu país.","Si hoy hubo venta, te propone cuánto subir. Aprobás o no.","Mirá la lista de pagos rechazados y el mail que redactó. Si te gusta, pedile que lo deje en borrador y lo enviás vos.","Repetilo todos los días."],
+ {s:["Escribile «seguimos».","Claude te muestra a qué hora te compran.","Si hoy hubo venta, te propone cuánto subir. Aprobás o no.","Mirá la lista de pagos rechazados y el mail que redactó. Si te gusta, pedile que lo deje en borrador y lo enviás vos.","Repetilo todos los días."],
   e:"subir el presupuesto un día sin ventas."}
 ];
 $("escalones").innerHTML=E.map((e,i)=>{const n=i+1;return`<div class="paso"><header><span class="k">${n}</span><h3>${e[0]}</h3></header>
 <div class="duo"><div><b>Vos</b>${e[1]}</div><div><b>Tu Claude</b>${e[2]}</div></div>
-<div class="prompt"><div class="ph"><span>Pedido para pegar</span><button class="btn" data-copy="pe${n}">Copiar</button></div><pre id="pe${n}">${esc(e[3])}</pre></div>
+<div class="prompt"><div class="ph"><span>Si preferís escribirlo vos</span><button class="btn" data-copy="pe${n}">Copiar</button></div><pre id="pe${n}">${esc(e[3])}</pre></div>
 <details><summary>Clic por clic</summary>${D[i].s.map((x,j)=>`<p>${j+1}. ${x}</p>`).join("")}</details>
 <p class="ojo"><b>Error típico:</b> ${D[i].e}</p>
 <ul class="check"><li><label><input type="checkbox" id="e${n}"><span>Pasás cuando ${e[4]}</span></label></li></ul></div>`}).join("");
+
+/* los pedidos quedan guardados: con el kit no hace falta pegarlos */
+document.querySelectorAll(".prompt").forEach(p=>{const pre=p.querySelector("pre");if(!pre||["pUno","p04","p06","pGen"].includes(pre.id)||p.closest("details"))return;const d=document.createElement("details");d.innerHTML="<summary>Ver el pedido (no hace falta: tu Claude ya lo sabe)</summary>";p.before(d);d.appendChild(p)});
 
 /* qué hago si */
 const Q=[
@@ -1031,7 +1080,7 @@ const Q=[
 $("quehago").innerHTML=Q.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
 
 /* glosario */
-const G=[["Lo primero: Claude y tu computadora", [["Claude", "la inteligencia artificial con la que vas a trabajar. Le escribís como a una persona y hace el trabajo: busca, escribe, arma archivos y te guía", "https://claude.ai", "claude.ai"], ["Aplicación de Claude", "el programa que instalás en tu computadora. No alcanza con usarlo desde el navegador ni desde el celular", "https://claude.ai/download", "descargarla"], ["Pestaña Code", "la parte de la aplicación donde Claude puede trabajar con las carpetas de tu computadora. Es la que usamos siempre"], ["Plan Pro", "la versión paga de Claude, unos 20 dólares por mes. La gratis no alcanza para esto"], ["Chat", "una conversación con Claude. Conviene un tema por chat"], ["Pedido", "lo que le escribís a Claude. En inglés le dicen «prompt». En esta guía ya vienen escritos: los copiás y cambiás lo que está entre corchetes"], ["Permitir («Allow»)", "el botón con el que Claude te pide permiso antes de tocar algo. Leés qué va a hacer y decís que sí o que no"], ["Límite de uso", "el tope del plan. Si Claude dice que llegaste al límite no se rompió nada: se recarga solo en unas horas"], ["Pasar la posta", "lo que le decís a Claude cuando un chat se hizo largo: te deja un resumen para seguir en un chat nuevo sin perder nada"], ["Carpeta Descargas", "la carpeta de tu computadora donde cae todo lo que bajás de internet"], ["Archivo zip", "varios archivos guardados en uno solo, como una valija. No hace falta que lo abras: lo abre Claude"]]], ["El kit y el cerebro", [["Kit", "el archivo que descargás de esta página. Trae la guía, tu cerebro inicial y las 20 skills"], ["Skill", "un manual que Claude sigue para hacer bien una tarea, por ejemplo armar tu tienda. Vos no la leés: le pedís la tarea y él la usa"], ["Cerebro", "la carpeta de notas donde Claude anota todo lo de tu negocio: qué probaste, qué funcionó, tus números y tus reglas. Así no arranca de cero cada día"], ["Tablero (HOT)", "la nota que Claude lee primero cada mañana: en qué escalón estás, qué falta y qué sigue"], ["Buen día", "lo que le escribís a Claude al empezar. Lee tu tablero y te dice qué hacer hoy"], ["Obsidian", "un programa gratis para ver tu cerebro como notas conectadas. Claude escribe; Obsidian es la ventana para leer", "https://obsidian.md", "obsidian.md"], ["Bóveda", "así llama Obsidian a la carpeta donde están tus notas"], ["Llave (conector)", "el permiso que le das a Claude para entrar a una herramienta tuya, como la tienda o los anuncios. También vas a escuchar «MCP»: es lo mismo"], ["Token", "una clave larga de letras y números que conecta dos herramientas. La copiás de un lado y la pegás en el otro. Es lo único técnico que hacés a mano"], ["Solo lectura", "cuando Claude mira pero no cambia nada. Es como arranca siempre"]]], ["Tu producto y tu tienda", [["Producto digital", "algo que se entrega por internet y no se envía por correo: un PDF, una guía, un cuaderno para imprimir"], ["PDF", "el formato del archivo que recibe tu compradora. Se abre en cualquier celular o computadora"], ["Nicho", "el tema y el tipo de persona a la que le vendés"], ["Oferta", "todo lo que recibe la compradora y a qué precio: el producto, los regalos y los extras"], ["Modelar", "mirar algo que ya se vende, entender por qué funciona y hacer tu propia versión mejorada. No es copiar: ni textos, ni imágenes, ni marcas"], ["Precio de entrada", "lo que cuesta tu producto principal. También le dicen «ticket»"], ["Tienda", "la plataforma que muestra tu producto, cobra y lo entrega sola. Yo uso Impultienda"], ["Landing", "la página que ve la gente al tocar el anuncio"], ["Checkout", "la página donde paga"], ["Extra del checkout", "un producto barato que se suma con un clic antes de pagar"], ["Oferta post-compra", "la que aparece después de pagar; ahí está buena parte de la ganancia"], ["Entrega automática", "el mail que le llega sola a la compradora con el enlace a su producto"], ["Compra de prueba", "comprarte a vos misma para comprobar que cobra y que llega el mail"], ["Google Drive", "la carpeta en la nube, gratis con tu Gmail, donde queda guardado el PDF que se entrega", "https://drive.google.com", "drive.google.com"], ["Dominio", "la dirección de tu página, por ejemplo tumarca.com"]]], ["Los anuncios", [["Meta", "la empresa dueña de Facebook e Instagram. Los anuncios se hacen ahí"], ["Meta Ads", "el sistema de anuncios de Meta. Pagás para que tu anuncio le aparezca a gente que no te conoce"], ["Administrador de anuncios", "la pantalla de Meta donde están tus campañas y lo que gastó cada una", "https://adsmanager.facebook.com", "abrirlo"], ["Biblioteca de Anuncios", "el buscador público y gratis de Meta donde ves qué anuncia cada uno. De ahí sale qué vender", "https://www.facebook.com/ads/library", "abrirla"], ["Página de Facebook", "la página de tu marca. Los anuncios salen a nombre de ella, no de tu perfil personal"], ["Píxel", "el código de Meta que avisa quién compró, para que el anuncio aprenda a quién mostrarse"], ["Campaña", "la caja grande que contiene tus conjuntos y anuncios"], ["Conjunto", "el grupo de anuncios que comparte un presupuesto, un país y un idioma"], ["Anuncio", "lo que ve la persona: la imagen o el video, el texto y el botón"], ["Creativo", "la imagen o el video del anuncio"], ["Ángulo", "la razón por la que alguien compraría"], ["Gancho", "lo primero que se ve o se lee del anuncio, lo que frena el dedo"], ["Presupuesto diario", "lo máximo que Meta puede gastar por día en ese conjunto o campaña"], ["ABO", "campaña donde vos decidís cuánto gasta cada conjunto. Sirve para probar"], ["CBO", "campaña donde ponés un solo presupuesto y Meta lo reparte. Sirve para crecer"], ["1·5·1", "mi forma de probar: 1 campaña, 5 conjuntos, 1 anuncio en cada uno"], ["1·1·1", "mi forma más usada de crecer: 1 campaña, 1 conjunto, 1 anuncio que ya ganó"], ["Cuenta publicitaria", "la «billetera» de Meta desde donde se pagan tus anuncios. La tarjeta la cargás vos"], ["Administrador de eventos", "la pantalla de Meta donde se crea el píxel y se ve si está registrando visitas y compras"], ["API de conversiones", "el segundo camino por el que la tienda le avisa a Meta de cada venta. Se activa pegando el token"], ["Evento de compra", "el aviso «alguien compró» que el píxel le manda a Meta. La campaña se configura para buscar eso"], ["Público abierto", "anunciar solo por país e idioma, sin elegir edad, género ni intereses. Meta encuentra sola a quién mostrarle"], ["Ubicaciones", "los lugares donde aparece el anuncio: inicio de Facebook, historias, reels. Yo las dejo en automático"], ["Etiquetas de seguimiento", "un texto que se agrega al enlace del anuncio para saber de cuál vino cada venta. También les dicen «UTM»"], ["Tanda", "el grupo de anuncios nuevos que sale junto, casi siempre 5"], ["Aprendizaje", "los primeros días de un anuncio, cuando Meta está probando a quién mostrarlo. Cada cambio lo reinicia"]]], ["Los números", [["Venta cobrada", "la que de verdad entró en tu tienda. Es la única que cuenta; lo que dice Meta es orientativo"], ["Gasto", "lo que pagaste en anuncios"], ["Retorno", "cuánto vuelve por cada dólar en anuncios; 2 significa que por cada 1 vuelven 2. En inglés, «ROAS»"], ["Costo por venta", "lo que gastaste en anuncios dividido por las ventas que tuviste"], ["Punto de empate", "lo máximo que podés pagar por venta sin perder plata"], ["Ganador", "el anuncio que ya demostró que vende: 4 ventas cobradas o más, y cobró más del doble de lo que gastó"], ["Cortar", "apagar un anuncio que gastó la mitad del precio de tu producto y no vendió"], ["Renovar", "hacer versiones nuevas de un anuncio ganador antes de que se canse"], ["Escalar", "ponerle más presupuesto a lo que ya vende, de a poco"], ["Abrir un país", "llevar el mismo producto, traducido, a otro país u otro idioma"], ["Cobrado por venta", "todo lo que entró, con los extras, dividido por la cantidad de ventas"], ["Costo por clic", "lo que pagás cada vez que alguien toca el anuncio. Sirve para mejorar el anuncio, no para decidir si gana"], ["Frecuencia", "cuántas veces vio tu anuncio la misma persona. Si sube mucho, el anuncio se cansó o el público es chico"], ["Pago fallado", "una compra que no pasó. Casi siempre es la tarjeta de la compradora"], ["Hora pico", "el momento del día en que más compra un país. Ahí es donde subo el presupuesto"]]]];
+const G=[["Lo primero: Claude y tu computadora", [["Claude", "la inteligencia artificial con la que vas a trabajar. Le escribís como a una persona y hace el trabajo: busca, escribe, arma archivos y te guía", "https://claude.ai", "claude.ai"], ["Aplicación de Claude", "el programa que instalás en tu computadora. No alcanza con usarlo desde el navegador ni desde el celular", "https://claude.ai/download", "descargarla"], ["Pestaña Code", "la parte de la aplicación donde Claude puede trabajar con las carpetas de tu computadora. Es la que usamos siempre"], ["Plan Pro", "la versión paga de Claude, unos 20 dólares por mes. La gratis no alcanza para esto"], ["Chat", "una conversación con Claude. Conviene un tema por chat"], ["Pedido", "lo que le escribís a Claude. En inglés le dicen «prompt». Con el kit instalado no hace falta copiar los de esta guía: tu Claude ya los sabe"], ["Permitir («Allow»)", "el botón con el que Claude te pide permiso antes de tocar algo. Leés qué va a hacer y decís que sí o que no"], ["Límite de uso", "el tope del plan. Si Claude dice que llegaste al límite no se rompió nada: se recarga solo en unas horas"], ["Pasar la posta", "lo que le decís a Claude cuando un chat se hizo largo: te deja un resumen para seguir en un chat nuevo sin perder nada"], ["Carpeta Descargas", "la carpeta de tu computadora donde cae todo lo que bajás de internet"], ["Archivo zip", "varios archivos guardados en uno solo, como una valija. No hace falta que lo abras: lo abre Claude"]]], ["El kit y el cerebro", [["Kit", "el archivo que descargás de esta página. Trae la guía, tu cerebro inicial y las 22 skills"], ["Skill", "un manual que Claude sigue para hacer bien una tarea, por ejemplo armar tu tienda. Vos no la leés: le pedís la tarea y él la usa"], ["Cerebro", "la carpeta de notas donde Claude anota todo lo de tu negocio: qué probaste, qué funcionó, tus números y tus reglas. Así no arranca de cero cada día"], ["Tablero (HOT)", "la nota que Claude lee primero cada mañana: en qué escalón estás, qué falta y qué sigue"], ["Buen día", "lo que le escribís a Claude al empezar. Lee tu tablero y te dice qué hacer hoy"], ["Obsidian", "un programa gratis para ver tu cerebro como notas conectadas. Claude escribe; Obsidian es la ventana para leer", "https://obsidian.md", "obsidian.md"], ["Bóveda", "así llama Obsidian a la carpeta donde están tus notas"], ["Llave (conector)", "el permiso que le das a Claude para entrar a una herramienta tuya, como la tienda o los anuncios. También vas a escuchar «MCP»: es lo mismo"], ["Token", "una clave larga de letras y números que conecta dos herramientas. La copiás de un lado y la pegás en el otro. Es lo único técnico que hacés a mano"], ["Solo lectura", "cuando Claude mira pero no cambia nada. Es como arranca siempre"]]], ["Tu producto y tu tienda", [["Producto digital", "algo que se entrega por internet y no se envía por correo: un PDF, una guía, un cuaderno para imprimir"], ["PDF", "el formato del archivo que recibe tu compradora. Se abre en cualquier celular o computadora"], ["Nicho", "el tema y el tipo de persona a la que le vendés"], ["Oferta", "todo lo que recibe la compradora y a qué precio: el producto, los regalos y los extras"], ["Modelar", "mirar algo que ya se vende, entender por qué funciona y hacer tu propia versión mejorada. No es copiar: ni textos, ni imágenes, ni marcas"], ["Precio de entrada", "lo que cuesta tu producto principal. También le dicen «ticket»"], ["Tienda", "la plataforma que muestra tu producto, cobra y lo entrega sola. Yo uso Impultienda"], ["Landing", "la página que ve la gente al tocar el anuncio"], ["Checkout", "la página donde paga"], ["Extra del checkout", "un producto barato que se suma con un clic antes de pagar"], ["Oferta post-compra", "la que aparece después de pagar; ahí está buena parte de la ganancia"], ["Entrega automática", "el mail que le llega sola a la compradora con el enlace a su producto"], ["Compra de prueba", "comprarte a vos misma para comprobar que cobra y que llega el mail"], ["Google Drive", "la carpeta en la nube, gratis con tu Gmail, donde queda guardado el PDF que se entrega", "https://drive.google.com", "drive.google.com"], ["Dominio", "la dirección de tu página, por ejemplo tumarca.com"]]], ["Los anuncios", [["Meta", "la empresa dueña de Facebook e Instagram. Los anuncios se hacen ahí"], ["Meta Ads", "el sistema de anuncios de Meta. Pagás para que tu anuncio le aparezca a gente que no te conoce"], ["Administrador de anuncios", "la pantalla de Meta donde están tus campañas y lo que gastó cada una", "https://adsmanager.facebook.com", "abrirlo"], ["Biblioteca de Anuncios", "el buscador público y gratis de Meta donde ves qué anuncia cada uno. De ahí sale qué vender", "https://www.facebook.com/ads/library", "abrirla"], ["Página de Facebook", "la página de tu marca. Los anuncios salen a nombre de ella, no de tu perfil personal"], ["Píxel", "el código de Meta que avisa quién compró, para que el anuncio aprenda a quién mostrarse"], ["Campaña", "la caja grande que contiene tus conjuntos y anuncios"], ["Conjunto", "el grupo de anuncios que comparte un presupuesto, un país y un idioma"], ["Anuncio", "lo que ve la persona: la imagen o el video, el texto y el botón"], ["Creativo", "la imagen o el video del anuncio"], ["Ángulo", "la razón por la que alguien compraría"], ["Gancho", "lo primero que se ve o se lee del anuncio, lo que frena el dedo"], ["Presupuesto diario", "lo máximo que Meta puede gastar por día en ese conjunto o campaña"], ["ABO", "campaña donde vos decidís cuánto gasta cada conjunto. Sirve para probar"], ["CBO", "campaña donde ponés un solo presupuesto y Meta lo reparte. Sirve para crecer"], ["1·5·1", "mi forma de probar: 1 campaña, 5 conjuntos, 1 anuncio en cada uno"], ["1·1·1", "mi forma más usada de crecer: 1 campaña, 1 conjunto, 1 anuncio que ya ganó"], ["Cuenta publicitaria", "la «billetera» de Meta desde donde se pagan tus anuncios. La tarjeta la cargás vos"], ["Administrador de eventos", "la pantalla de Meta donde se crea el píxel y se ve si está registrando visitas y compras"], ["API de conversiones", "el segundo camino por el que la tienda le avisa a Meta de cada venta. Se activa pegando el token"], ["Evento de compra", "el aviso «alguien compró» que el píxel le manda a Meta. La campaña se configura para buscar eso"], ["Público abierto", "anunciar por idioma en toda la región donde se habla, sin elegir edad, género ni intereses. Meta encuentra sola a quién mostrarle"], ["Ubicaciones", "los lugares donde aparece el anuncio: inicio de Facebook, historias, reels. Yo las dejo en automático"], ["Etiquetas de seguimiento", "un texto que se agrega al enlace del anuncio para saber de cuál vino cada venta. También les dicen «UTM»"], ["Tanda", "el grupo de anuncios nuevos que sale junto, casi siempre 5"], ["Aprendizaje", "los primeros días de un anuncio, cuando Meta está probando a quién mostrarlo. Cada cambio lo reinicia"]]], ["Los números", [["Venta cobrada", "la que de verdad entró en tu tienda. Es la única que cuenta; lo que dice Meta es orientativo"], ["Gasto", "lo que pagaste en anuncios"], ["Retorno", "cuánto vuelve por cada dólar en anuncios; 2 significa que por cada 1 vuelven 2. En inglés, «ROAS»"], ["Costo por venta", "lo que gastaste en anuncios dividido por las ventas que tuviste"], ["Punto de empate", "lo máximo que podés pagar por venta sin perder plata"], ["Ganador", "el anuncio que ya demostró que vende: 4 ventas cobradas o más, y cobró más del doble de lo que gastó"], ["Cortar", "apagar un anuncio que gastó 15 dólares y no vendió"], ["Renovar", "hacer versiones nuevas de un anuncio ganador antes de que se canse"], ["Escalar", "ponerle más presupuesto a lo que ya vende, de a poco"], ["Abrir un país", "llevar el mismo producto, traducido, a otro idioma y su región"], ["Cobrado por venta", "todo lo que entró, con los extras, dividido por la cantidad de ventas"], ["Costo por clic", "lo que pagás cada vez que alguien toca el anuncio. Sirve para mejorar el anuncio, no para decidir si gana"], ["Frecuencia", "cuántas veces vio tu anuncio la misma persona. Si sube mucho, el anuncio se cansó o el público es chico"], ["Pago fallado", "una compra que no pasó. Casi siempre es la tarjeta de la compradora"], ["Hora pico", "el momento del día en que más compra un país. Ahí es donde subo el presupuesto"]]]];
 $("glos").innerHTML=G.map(([t,l])=>`<h3>${t}</h3><div class="glos">`+l.map(g=>`<div><b>${g[0]}:</b> ${g[1]}.${g[2]?` <a href="${g[2]}" target="_blank" rel="noopener">${g[3]} ↗</a>`:""}</div>`).join("")+"</div>").join("");
 
 /* casillas */
@@ -1101,7 +1150,7 @@ document.querySelectorAll(".bajaKit").forEach(b=>{
 /* copiar la guía entera, con el pedido adelante, para pegarla en Claude */
 $("copiaGuia").addEventListener("click",async()=>{const b=$("copiaGuia"),o=b.textContent;
  const cerrados=[...document.querySelectorAll("details:not([open])")];cerrados.forEach(d=>d.open=true);
- const partes=["historia","instalar","escalera","escala","paises","bonos"].map(id=>$(id).innerText.trim()).join("\n\n────────\n\n");
+ const partes=["historia","instalar","escalera","escala","paises","mas","bonos"].map(id=>$(id).innerText.trim()).join("\n\n────────\n\n");
  cerrados.forEach(d=>d.open=false);
  const texto=$("pMaestro").textContent+"\n\n════════ GUÍA ════════\n\n"+partes.replace(/\n{3,}/g,"\n\n").replace(/^Copiar$/gm,"");
  try{await navigator.clipboard.writeText(texto);b.textContent="Copiada. Pegala en Claude";}

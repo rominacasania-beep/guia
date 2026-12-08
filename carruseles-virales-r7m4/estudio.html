@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudio de carruseles</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Poppins:wght@400;600;800&family=Anton&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 Poppins,system-ui,sans-serif;background:#f6efe6;color:#2b1a1e;padding:16px}
+main{max-width:980px;margin:auto;display:grid;gap:18px;grid-template-columns:minmax(0,420px) minmax(0,1fr)}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+h1{max-width:980px;margin:0 auto 14px;font:900 26px "Playfair Display",serif;color:#6e1e2e}
+canvas{width:100%;border-radius:14px;box-shadow:0 8px 30px #6e1e2e22;display:block}
+.fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+button,.file{font:600 14px Poppins,sans-serif;border:1px solid #6e1e2e;background:#fff;color:#6e1e2e;border-radius:99px;padding:8px 14px;cursor:pointer}
+button.p,button.on{background:#6e1e2e;color:#fff}
+button:disabled{opacity:.5;cursor:wait}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:600;font-size:13px;margin-top:10px}
+input[type=text],textarea,select{width:100%;font:inherit;border:1px solid #d9c3c3;border-radius:10px;padding:8px 10px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+input[type=color]{width:44px;height:34px;border:0;background:none}
+input[type=file]{display:none}
+small{color:#7a5f64}
+#estado{font-weight:600;color:#6e1e2e}
+</style>
+</head>
+<body>
+<h1>Estudio de carruseles</h1>
+<main>
+<div>
+  <canvas id="c" width="1080" height="1350" aria-label="Vista previa de la lámina"></canvas>
+  <div class="fila" id="nums"></div>
+  <div class="fila">
+    <button id="repetir">▶ Ver movimiento</button>
+    <button id="png">Foto de esta</button>
+    <button id="vid">Video de esta</button>
+  </div>
+</div>
+<div>
+  <div class="card">
+    <b>Esta lámina</b>
+    <label>Tipo<select id="tipo">
+      <option value="portada">Portada (gancho)</option><option value="paso">Paso con número</option>
+      <option value="lista">Lista que se tilda</option><option value="versus">Antes y ahora</option>
+      <option value="frase">Frase grande</option><option value="cierre">Cierre (un solo pedido)</option></select></label>
+    <label>Cartelito de arriba<input type="text" id="arriba"></label>
+    <label>Título <small>(poné *entre asteriscos* lo que querés resaltar)</small><textarea id="titulo"></textarea></label>
+    <label>Texto <small>(en lista y en antes/ahora: un renglón por punto)</small><textarea id="texto"></textarea></label>
+    <div class="fila">
+      <label class="file">Poner foto de fondo<input type="file" id="foto" accept="image/*"></label>
+      <button id="sinfoto">Sacar foto</button>
+    </div>
+    <div class="fila"><button id="antes">← Mover</button><button id="despues">Mover →</button><button id="mas">+ Lámina</button><button id="menos">Borrar</button></div>
+  </div>
+  <div class="card">
+    <b>Estilo de todo el carrusel</b>
+    <div class="fila" id="estilos"></div>
+    <div class="fila">
+      <small>Fondo</small><input type="color" id="cFondo"><small>Letra</small><input type="color" id="cLetra"><small>Acento</small><input type="color" id="cAcento">
+    </div>
+    <label>Letra del título<select id="fuente"><option value="Playfair Display">Elegante</option><option value="Anton">Impacto</option><option value="Poppins">Moderna</option><option value="Caveat">Manuscrita</option></select></label>
+    <label>Tu usuario<input type="text" id="usuario"></label>
+  </div>
+  <div class="card">
+    <b>Descargar todo</b>
+    <div class="fila"><button class="p" id="zipFotos">Todas en foto</button><button class="p" id="zipVideos">Todas en video</button></div>
+    <p><small id="estado">Se baja un solo archivo .zip. Los videos no llevan sonido: la música se la sumás en Instagram.</small></p>
+  </div>
+</div>
+</main>
+<script id="datos" type="application/json">
+{"usuario":"@tuusuario","estilo":0,"fuente":"Playfair Display","laminas":[
+{"tipo":"portada","arriba":"GUARDALO","titulo":"Tu primer carrusel en *15 minutos*","texto":"Los 4 pasos, para hacerlo hoy"},
+{"tipo":"paso","arriba":"PASO 1","titulo":"Elegí *una* pregunta","texto":"La que más te hacen por mensaje. Una sola por carrusel."},
+{"tipo":"lista","arriba":"PASO 2","titulo":"Revisá tu *portada*","texto":"Se lee en 2 segundos\nTiene menos de 10 palabras\nPromete algo concreto"},
+{"tipo":"versus","arriba":"PASO 3","titulo":"Cambiá *tema* por *promesa*","texto":"Tips de organización\nOrdená tu semana en 20 minutos"},
+{"tipo":"cierre","arriba":"PARA TERMINAR","titulo":"Guardalo y hacelo *hoy*","texto":"Comentá LISTO cuando lo publiques"}
+]}
+</script>
+<script>
+const $=id=>document.getElementById(id), cv=$("c"), x=cv.getContext("2d"), W=1080, H=1350;
+const ESTILOS=[["Crema","#f6efe6","#2b1a1e","#6e1e2e"],["Bordó","#6e1e2e","#f6efe6","#ebc9c9"],["Rosa","#ebc9c9","#3a1a20","#8c2438"],["Tinta","#141214","#ffffff","#ffd54a"],["Papel","#ffffff","#111111","#e4572e"],["Salvia","#e7ede4","#22301f","#56754a"]];
+const base=JSON.parse($("datos").textContent);
+const CLAVE="carrusel:"+$("datos").textContent;
+let D=base; try{D=JSON.parse(localStorage.getItem(CLAVE))||base}catch(e){}
+if(!D.col) D.col=ESTILOS[D.estilo||0].slice(1);
+let i=0, t0=0, ocupado=false; const fotos=new Map(), DUR=4000;
+const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(D))}catch(e){}};
+
+/* ---------- dibujo ---------- */
+const ease=p=>p<0?0:p>1?1:1-Math.pow(1-p,3);
+const F=(peso,px,fam)=>`${peso} ${px}px "${fam}", sans-serif`;
+function palabras(txt,font,ancho){ /* parte en renglones y marca lo que va entre asteriscos */
+  x.font=font; let res=false; const lineas=[[]]; let w=0; const sp=x.measureText(" ").width;
+  for(const par of String(txt||"").split("\n")){
+    for(let raw of par.split(/\s+/).filter(Boolean)){
+      if(raw.startsWith("*")){res=true;raw=raw.slice(1)}
+      let fin=false; const m=raw.indexOf("*"); if(m>=0){fin=true;raw=raw.slice(0,m)+raw.slice(m+1)}
+      const a=x.measureText(raw).width;
+      if(w&&w+sp+a>ancho){lineas.push([]);w=0}
+      lineas.at(-1).push({s:raw,a,x:w?w+sp:0,res}); w+=(w?sp:0)+a; if(fin)res=false;
+    }
+    if(w){lineas.push([]);w=0}
+  }
+  if(!lineas.at(-1).length)lineas.pop();
+  return lineas;
+}
+function ajustar(txt,peso,fam,px,ancho,alto){ /* achica la letra hasta que entre */
+  let L;
+  do{L=palabras(txt,F(peso,px,fam),ancho); if(L.length*px*1.16<=alto && L.every(l=>l.every(p=>p.a<=ancho)))break; px-=4}while(px>28);
+  return {L,px,alto:L.length*px*1.16};
+}
+function escribir(b,px0,y,peso,fam,color,acento,t,ini,centro){
+  x.font=F(peso,b.px,fam); x.textBaseline="alphabetic"; let n=0;
+  b.L.forEach((l,k)=>{
+    const ul=l.at(-1), ox=centro?(W-(ul.x+ul.a))/2:px0, by=y+k*b.px*1.16+b.px*.92;
+    for(const p of l){
+      const q=ease((t-ini-n++*80)/380);
+      if(p.res&&acento){const m=ease((t-ini-n*80-250)/420); x.globalAlpha=.34; x.fillStyle=acento; x.fillRect(ox+p.x-8,by-b.px*.42,(p.a+16)*m,b.px*.52)}
+      x.globalAlpha=q; x.fillStyle=p.res&&acento?acento:color; x.fillText(p.s,ox+p.x,by+(1-q)*34);
+    }
+  });
+  x.globalAlpha=1;
+}
+function caja(px,y,w,h,r,color,alfa){x.globalAlpha=alfa;x.fillStyle=color;x.beginPath();x.roundRect(px,y,w,h,r);x.fill();x.globalAlpha=1}
+function dibujar(n,t){
+  const s=D.laminas[n]; let [fondo,letra,acento]=D.col; const fam=D.fuente, M=96, A=W-M*2;
+  x.clearRect(0,0,W,H); x.fillStyle=fondo; x.fillRect(0,0,W,H);
+  const img=fotos.get(s);
+  if(img){
+    const z=Math.max(W/img.width,H/img.height)*(1+.07*Math.min(t/DUR,1)), w=img.width*z, h=img.height*z;
+    x.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+    const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,"#0006"); g.addColorStop(.5,"#0005"); g.addColorStop(1,"#000c");
+    x.fillStyle=g; x.fillRect(0,0,W,H); letra="#fff";
+  }else{
+    x.globalAlpha=.09; x.fillStyle=acento;
+    x.beginPath(); x.arc(W-60+Math.sin(t/900)*18,90+Math.cos(t/1100)*18,300,0,7); x.fill();
+    x.beginPath(); x.arc(40+Math.cos(t/1000)*16,H-40,220,0,7); x.fill(); x.globalAlpha=1;
+  }
+  const sobre=img?"#fff":acento;
+  if(s.arriba){x.font=F(600,30,"Poppins");const w=x.measureText(s.arriba).width+56,q=ease(t/400);
+    caja((W-w)/2,92,w,62,31,acento,q);x.globalAlpha=q;x.fillStyle=D.col[0];x.textBaseline="middle";x.fillText(s.arriba,(W-w)/2+28,124);x.globalAlpha=1}
+  const items=String(s.texto||"").split("\n").filter(Boolean);
+  if(s.tipo==="portada"||s.tipo==="frase"||s.tipo==="cierre"){
+    const T=ajustar(s.titulo,fam==="Poppins"?800:fam==="Anton"?400:700,fam,s.tipo==="portada"?132:112,A,640);
+    const S=s.texto?ajustar(s.texto,400,"Poppins",46,A-60,240):null;
+    let y=img&&s.tipo==="portada"?H-250-T.alto-(S?S.alto+50:0):(H-T.alto-(S?S.alto+60:0))/2+20;
+    if(s.tipo==="frase"){x.font=F(900,300,"Playfair Display");x.fillStyle=acento;x.globalAlpha=.25*ease(t/600);x.textBaseline="alphabetic";x.fillText("“",M-10,y+40);x.globalAlpha=1}
+    escribir(T,M,y,fam==="Poppins"?800:fam==="Anton"?400:700,fam,letra,sobre,t,200,true); y+=T.alto+50;
+    if(S){
+      if(s.tipo==="cierre"){const q=ease((t-1200)/450),lat=1+.025*Math.sin(t/240)*q;
+        x.save();x.translate(W/2,y+S.alto/2+10);x.scale(lat,lat);caja(-A/2,-S.alto/2-34,A,S.alto+68,50,acento,q);x.translate(-W/2,-(y+S.alto/2+10));
+        escribir(S,M,y+10,600,"Poppins",D.col[0],null,t,1350,true);x.restore()}
+      else escribir(S,M,y,400,"Poppins",letra,null,t,1100,true);
+    }
+  }else{
+    let y=210;
+    if(s.tipo==="paso"){const num=(s.arriba||"").match(/\d+/);x.font=F(900,340,"Playfair Display");x.textBaseline="alphabetic";x.fillStyle=sobre;x.globalAlpha=ease(t/500);
+      x.fillText(num?num[0]:String(n),M-8,y+270+(1-ease(t/600))*80);x.globalAlpha=1;y=540}
+    const T=ajustar(s.titulo,fam==="Poppins"?800:fam==="Anton"?400:700,fam,96,A,330);
+    escribir(T,M,y,fam==="Poppins"?800:fam==="Anton"?400:700,fam,letra,sobre,t,250,false); y+=T.alto+60;
+    if(s.tipo==="lista"){
+      const alto=Math.min(180,(H-190-y)/Math.max(items.length,1));
+      items.forEach((it,k)=>{const q=ease((t-900-k*420)/400),yy=y+k*alto,B=ajustar(it,600,"Poppins",42,A-170,alto-34);
+        caja(M+(1-q)*90,yy,A,alto-18,28,letra,.07*q);
+        x.strokeStyle=sobre;x.lineWidth=9;x.lineCap="round";x.lineJoin="round";
+        const v=ease((t-1150-k*420)/350),cy=yy+(alto-18)/2;
+        if(v>0){x.beginPath();x.moveTo(M+40,cy);x.lineTo(M+40+22*Math.min(v*2,1),cy+22*Math.min(v*2,1));if(v>.5)x.lineTo(M+62+36*(v*2-1),cy+22-48*(v*2-1));x.stroke()}
+        escribir(B,M+135,yy+(alto-18-B.alto)/2,600,"Poppins",letra,null,t,950+k*420,false)});
+    }else if(s.tipo==="versus"){
+      const h=(H-190-y-40)/2;
+      [[0,"✕ ANTES",.06,letra],[1,"✓ AHORA",.2,acento]].forEach(([k,rot,alfa,col])=>{
+        const q=ease((t-900-k*900)/500),yy=y+k*(h+40),dx=(1-q)*(k?140:-140);
+        caja(M+dx,yy,A,h,32,img?"#000":col,(img?.45:alfa)*q);
+        x.globalAlpha=q;x.font=F(800,30,"Poppins");x.fillStyle=k?sobre:letra;x.textBaseline="alphabetic";x.fillText(rot,M+40+dx,yy+60);x.globalAlpha=1;
+        const B=ajustar(items[k]||"",600,"Poppins",52,A-80,h-100);
+        escribir(B,M+40+dx,yy+80,600,"Poppins",letra,null,t,1100+k*900,false)});
+    }else if(s.texto){const S=ajustar(s.texto,400,"Poppins",50,A,H-190-y);escribir(S,M,y,400,"Poppins",letra,null,t,900,false)}
+  }
+  /* pie: usuario, puntos y flecha */
+  x.textBaseline="middle";x.font=F(600,30,"Poppins");x.fillStyle=letra;x.globalAlpha=.75;x.fillText(D.usuario||"",M,H-72);x.globalAlpha=1;
+  const N=D.laminas.length;
+  for(let k=0;k<N;k++)caja(W/2-(N*26)/2+k*26,H-78,k===n?18:12,12,6,k===n?sobre:letra,k===n?1:.28);
+  if(n<N-1){const m=Math.sin(t/220)*12,fx=W-M-90+m;x.strokeStyle=sobre;x.lineWidth=7;x.lineCap="round";x.beginPath();x.moveTo(fx,H-72);x.lineTo(fx+80,H-72);x.moveTo(fx+56,H-94);x.lineTo(fx+80,H-72);x.lineTo(fx+56,H-50);x.stroke()}
+}
+function bucle(now){if(!ocupado){const t=now-t0;dibujar(i,t<DUR?t:DUR+(t%100000))}requestAnimationFrame(bucle)}
+
+/* ---------- pantalla ---------- */
+const CAMPOS=["tipo","arriba","titulo","texto"];
+function ver(n){
+  i=Math.max(0,Math.min(n,D.laminas.length-1)); t0=performance.now();
+  CAMPOS.forEach(c=>$(c).value=D.laminas[i][c]||"");
+  $("nums").innerHTML="";
+  D.laminas.forEach((_,k)=>{const b=document.createElement("button");b.textContent=k+1;if(k===i)b.className="on";b.onclick=()=>ver(k);$("nums").appendChild(b)});
+}
+CAMPOS.forEach(c=>$(c).addEventListener("input",()=>{D.laminas[i][c]=$(c).value;guardar()}));
+ESTILOS.forEach((e,k)=>{const b=document.createElement("button");b.textContent=e[0];b.style.cssText=`background:${e[1]};color:${e[2]};border-color:${e[3]}`;b.onclick=()=>{D.col=e.slice(1);colores();guardar()};$("estilos").appendChild(b)});
+const COL=["cFondo","cLetra","cAcento"];
+function colores(){COL.forEach((c,k)=>$(c).value=D.col[k])}
+COL.forEach((c,k)=>$(c).oninput=()=>{D.col[k]=$(c).value;guardar()});
+$("fuente").value=D.fuente||"Playfair Display";$("fuente").onchange=()=>{D.fuente=$("fuente").value;guardar();t0=performance.now()};
+$("usuario").value=D.usuario||"";$("usuario").oninput=()=>{D.usuario=$("usuario").value;guardar()};
+$("repetir").onclick=()=>t0=performance.now();
+$("foto").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),s=D.laminas[i];im.onload=()=>{fotos.set(s,im);t0=performance.now()};im.onerror=()=>$("estado").textContent="Esa foto no se pudo abrir. Probá con una JPG o PNG.";im.src=URL.createObjectURL(f);e.target.value=""};
+$("sinfoto").onclick=()=>fotos.delete(D.laminas[i]);
+$("mas").onclick=()=>{if(D.laminas.length>=20)return;D.laminas.splice(i+1,0,{tipo:"paso",arriba:"PASO",titulo:"Un paso *concreto*",texto:"Qué hacer, en una o dos frases."});guardar();ver(i+1)};
+$("menos").onclick=()=>{if(D.laminas.length<2)return;D.laminas.splice(i,1);guardar();ver(i)};
+const mover=d=>{const j=i+d;if(j<0||j>=D.laminas.length)return;[D.laminas[i],D.laminas[j]]=[D.laminas[j],D.laminas[i]];guardar();ver(j)};
+$("antes").onclick=()=>mover(-1);$("despues").onclick=()=>mover(1);
+
+/* ---------- descargas ---------- */
+const nombre=(n,ext)=>`lamina-${String(n+1).padStart(2,"0")}.${ext}`;
+function bajar(blob,n){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000)}
+const foto=n=>new Promise(r=>{dibujar(n,DUR+800);cv.toBlob(r,"image/png")});
+const MIME=window.MediaRecorder&&["video/mp4;codecs=avc1.640028","video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm"].find(m=>MediaRecorder.isTypeSupported(m));
+const EXT=MIME&&MIME.startsWith("video/mp4")?"mp4":"webm";
+const video=n=>new Promise((ok,mal)=>{
+  if(!MIME||!cv.captureStream)return mal(new Error("sin video"));
+  const st=cv.captureStream(30),rec=new MediaRecorder(st,{mimeType:MIME,videoBitsPerSecond:8e6}),partes=[];
+  rec.ondataavailable=e=>e.data.size&&partes.push(e.data);
+  rec.onstop=()=>{st.getTracks().forEach(p=>p.stop());ok(new Blob(partes,{type:MIME.split(";")[0]}))};
+  rec.onerror=e=>mal(e.error||new Error("grabación"));
+  const ini=performance.now();dibujar(n,0);rec.start();
+  (function paso(){const t=performance.now()-ini;dibujar(n,Math.min(t,DUR+800));if(t<DUR+800)requestAnimationFrame(paso);else rec.stop()})();
+});
+/* zip sin compresión: un solo archivo con todo */
+const TABLA=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+const crc=b=>{let c=~0;for(const v of b)c=TABLA[(c^v)&255]^(c>>>8);return ~c>>>0};
+function zip(arch){
+  const enc=new TextEncoder(),partes=[],dir=[];let off=0;
+  const cab=a=>new Uint8Array(a.flatMap(([v,n])=>Array.from({length:n},(_,k)=>(v>>>(8*k))&255)));
+  for(const [nom,data] of arch){
+    const nb=enc.encode(nom),c=crc(data),com=[[20,2],[0,2],[0,2],[0,2],[33,2],[c,4],[data.length,4],[data.length,4],[nb.length,2],[0,2]];
+    const l=cab([[0x04034b50,4],...com]);partes.push(l,nb,data);
+    dir.push(cab([[0x02014b50,4],[20,2],...com,[0,2],[0,2],[0,2],[0,4],[off,4]]),nb);off+=l.length+nb.length+data.length;
+  }
+  const tam=dir.reduce((s,p)=>s+p.length,0);
+  return new Blob([...partes,...dir,cab([[0x06054b50,4],[0,2],[0,2],[arch.length,2],[arch.length,2],[tam,4],[off,4],[0,2]])],{type:"application/zip"});
+}
+async function tarea(fn){
+  if(ocupado)return;ocupado=true;document.querySelectorAll("button").forEach(b=>b.disabled=true);
+  try{await document.fonts.ready;await fn()}
+  catch(e){$("estado").textContent="No se pudo. Abrí este archivo con Google Chrome en la computadora y probá de nuevo."}
+  document.querySelectorAll("button").forEach(b=>b.disabled=false);ocupado=false;t0=performance.now();
+}
+const avisoVideo=()=>EXT==="mp4"?"Listo.":"Listo, pero tu navegador graba en .webm e Instagram pide .mp4: abrí el estudio con Google Chrome actualizado.";
+$("png").onclick=()=>tarea(async()=>{bajar(await foto(i),nombre(i,"png"));$("estado").textContent="Listo."});
+$("vid").onclick=()=>tarea(async()=>{$("estado").textContent="Grabando 5 segundos: no cambies de pestaña…";bajar(await video(i),nombre(i,EXT));$("estado").textContent=avisoVideo()});
+async function todo(tipo){
+  const arch=[];
+  for(let n=0;n<D.laminas.length;n++){
+    $("estado").textContent=`Armando ${n+1} de ${D.laminas.length}… no cambies de pestaña`;
+    const b=tipo==="png"?await foto(n):await video(n);
+    arch.push([nombre(n,tipo==="png"?"png":EXT),new Uint8Array(await b.arrayBuffer())]);
+  }
+  bajar(zip(arch),tipo==="png"?"carrusel-fotos.zip":"carrusel-videos.zip");
+  $("estado").textContent=tipo==="png"?"Listo. Descomprimí el zip y subí las fotos en orden.":avisoVideo();
+}
+$("zipFotos").onclick=()=>tarea(()=>todo("png"));
+$("zipVideos").onclick=()=>tarea(()=>todo("video"));
+
+colores();ver(0);requestAnimationFrame(bucle);
+</script>
+</body>
+</html>
