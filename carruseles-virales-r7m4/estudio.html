@@ -47,9 +47,9 @@ small{color:#7a5f64}
     <b>✨ Movimiento</b>
     <small>Tocá uno y mirá la vista previa.</small>
     <div class="fila" id="chips"></div>
-    <select id="efecto" hidden><option value="">Sin efecto</option><option value="panorama">Foto que continúa</option><option value="viaje">Seguí la línea</option><option value="crece">Planta que crece</option><option value="armar">Se va armando</option><option value="zoom">Zoom</option><option value="revelar">Se revela</option><option value="sobre">Sobre que se abre</option></select>
+    <select id="efecto" hidden><option value="">Sin efecto</option><option value="panorama">Foto que continúa</option><option value="viaje">Seguí la línea</option><option value="crece">Planta que crece</option><option value="armar">Se va armando</option><option value="zoom">Zoom</option><option value="revelar">Se revela</option><option value="sobre">Sobre que se abre</option><option value="flotan">Cosas que flotan</option><option value="particulas">Lluvia de partículas</option></select>
     <small id="ayuda"></small>
-    <div id="deViaje"><label>Emoji que viaja<input type="text" id="viajero" maxlength="4"></label>
+    <div id="deViaje"><label>Emoji que se mueve<input type="text" id="viajero" maxlength="4"></label>
     <div class="fila"><label class="file">Mi recorte (PNG sin fondo)<input type="file" id="recorte" accept="image/png,image/webp"></label><button id="sinrecorte">Sacar</button></div></div>
     <label>Cómo entran las letras<select id="entrada"><option value="suben">Suben de a una</option><option value="rebote">Saltan</option><option value="maquina">Máquina de escribir</option><option value="lado">Llegan de costado</option></select></label>
   </div>
@@ -58,11 +58,14 @@ small{color:#7a5f64}
     <label>Tipo<select id="tipo">
       <option value="portada">Portada (gancho)</option><option value="paso">Paso con número</option>
       <option value="lista">Lista que se tilda</option><option value="versus">Antes y ahora</option>
-      <option value="frase">Frase grande</option><option value="cifra">Número gigante</option><option value="cierre">Cierre (un solo pedido)</option></select></label>
+      <option value="frase">Frase grande</option><option value="cifra">Número gigante</option><option value="cierre">Cierre (un solo pedido)</option>
+      <option value="dividida">Pantalla partida: no / sí</option><option value="tabla">Esto vs aquello</option>
+      <option value="ruta">Hoja de ruta</option><option value="miniatura">Portada tipo video</option><option value="revista">Portada de revista</option></select></label>
+    <p><small id="guia"></small></p>
     <label>Cartelito de arriba<input type="text" id="arriba"></label>
     <label>Título <small>(*resaltado* · ~tachado~ · _tapado_)</small><textarea id="titulo"></textarea></label>
     <div id="deCifra"><label>El número<input type="text" id="numero" maxlength="8"></label><label>Fuente del dato <small>(si no tiene fuente, no va)</small><input type="text" id="fuenteDato"></label></div>
-    <label>Texto <small>(en lista y en antes/ahora: un renglón por punto)</small><textarea id="texto"></textarea></label>
+    <label>Texto <small>(en listas y comparaciones: un renglón por punto)</small><textarea id="texto"></textarea></label>
     <label>Fondo con fotos reales<select id="cat"><option value="libros">Libros</option><option value="biblioteca">Biblioteca</option><option value="cafe">Café</option><option value="escritorio">Escritorio</option><option value="flores">Flores</option><option value="mar">Mar</option><option value="escribiendo">Escribiendo</option></select></label>
     <div id="galeria"></div>
     <div class="fila"><button id="enTodas">Una de estas en cada lámina</button></div>
@@ -212,6 +215,29 @@ function armar(n,t,color,fondo){ /* en cada lámina cae un bloque más */
     caja((W-w)/2,yy,w,h-8,14,color,k===n?1:.55);
     x.font=F(800,Math.min(30,h-18),"Poppins");x.fillStyle=fondo;x.textAlign="center";x.textBaseline="middle";x.fillText(k+1,W/2,yy+(h-8)/2);x.textAlign="left"}
 }
+const azar=k=>{const v=Math.sin(k*127.1)*43758.5453;return v-Math.floor(v)};
+function flotan(n,t){ /* objetos que cruzan de una lámina a la otra */
+  const N=D.laminas.length, total=N*W, desde=Math.max(n-1,0), pos=(desde+(n-desde)*ease(t/1300))*W;
+  x.textAlign="center";x.textBaseline="middle";
+  for(let k=0;k<N*3;k++){const tam=70+azar(k+3)*70, base_=(k+.5)*W/3+(azar(k)-.5)*140;
+    let px=((base_-pos+t*.012*(k%2?1:-1))%total+total)%total; if(px>total-300)px-=total; if(px<-200||px>W+200)continue;
+    const py=(k%2?1150:215)+(azar(k+7)-.5)*110+Math.sin(t/700+k)*26;
+    x.save();x.translate(px,py);x.rotate(Math.sin(t/900+k*2)*.28);
+    if(recorte){const h=tam*2,w=recorte.width*h/recorte.height;x.drawImage(recorte,-w/2,-h/2,w,h)}
+    else{x.font=`${tam}px "Segoe UI Emoji","Apple Color Emoji",sans-serif`;x.fillStyle="#000";x.fillText(D.viajero||"🤍",0,0)}
+    x.restore()}
+  x.textAlign="left";
+}
+function polvo(t,color){x.fillStyle=color;for(let k=0;k<130;k++){const px=(azar(k)*W+Math.sin(t/1300+k)*30)%W,py=((azar(k+500)*H-t*(.02+azar(k+9)*.05))%H+H)%H;x.globalAlpha=.15+.45*Math.abs(Math.sin(t/600+k));x.beginPath();x.arc(px,py,2+azar(k+2)*5,0,7);x.fill()}x.globalAlpha=1}
+const puntos=new Map();
+function puntosDe(txt){ /* los puntos que forman una palabra o un número */
+  if(!puntos.has(txt)){const c=document.createElement("canvas");c.width=W;c.height=520;const g=c.getContext("2d",{willReadFrequently:true});
+    let px=500;g.font=F(900,px,"Playfair Display");while(g.measureText(txt).width>W-190&&px>100){px-=20;g.font=F(900,px,"Playfair Display")}
+    g.textAlign="center";g.fillText(txt,W/2,430);const d=g.getImageData(0,0,W,520).data,l=[];
+    for(let y=0;y<520;y+=9)for(let a=0;a<W;a+=9)if(d[(y*W+a)*4+3]>128)l.push([a,y]);
+    if(!document.fonts.check(F(900,100,"Playfair Display")))return l; puntos.set(txt,l)}
+  return puntos.get(txt);
+}
 function dibujar(n,t){
   const s=D.laminas[n]; let [fondo,letra,acento]=D.col; const fam=D.fuente, M=96, A=W-M*2;
   const look=D.look||"";
@@ -236,16 +262,68 @@ function dibujar(n,t){
     if(D.efecto==="panorama"){const desde=Math.max(n-1,0),pos=(desde+(n-desde)*ease(t/1300))*W;
       [[.16,1060,90,430],[.28,1150,70,310]].forEach(([a,base_,amp,paso])=>{x.globalAlpha=a;x.beginPath();x.moveTo(0,H);for(let px=0;px<=W+12;px+=12)x.lineTo(px,base_+amp*Math.sin((pos+px)/paso));x.lineTo(W,H);x.fill()});x.globalAlpha=1}
   }
-  const sobre=img?"#fff":acento;
+  let sobre=img?"#fff":acento;
   if(look==="impacto"){[[W*.85,260,520,"#8c2438"],[W*.1,H*.82,480,"#6e1e2e"]].forEach(([a,b,r,c],k)=>{const gx=a+Math.sin(t/900+k)*40,g=x.createRadialGradient(gx,b,0,gx,b,r);g.addColorStop(0,c+"cc");g.addColorStop(1,c+"00");x.fillStyle=g;x.fillRect(0,0,W,H)});
     x.fillStyle="#fff";for(let k=0;k<900;k++){x.globalAlpha=.07;x.fillRect((k*7919)%W,(k*104729)%H,2,2)}x.globalAlpha=1}
   if(look==="notas"){x.fillStyle=acento;x.font=F(600,34,"Poppins");x.textBaseline="middle";x.fillText("‹ Notas",56,56);x.textAlign="right";x.fillText("Listo",W-56,56);x.textAlign="left"}
   if(look==="tuit"){x.beginPath();x.arc(M+36,196-136,36,0,7);x.fillStyle=acento;x.fill();x.fillStyle=fondo;x.font=F(800,34,"Poppins");x.textAlign="center";x.textBaseline="middle";const nom=D.nombre||String(D.usuario||"").replace("@","")||"Vos";x.fillText(nom[0].toUpperCase(),M+36,62);x.textAlign="left";
     x.fillStyle=letra;x.font=F(800,32,"Poppins");x.fillText(nom,M+96,44);x.globalAlpha=.55;x.font=F(400,28,"Poppins");x.fillText(D.usuario||"",M+96,82);x.globalAlpha=1}
-  if(s.arriba&&!(look==="notas"||look==="tuit")){x.font=F(600,30,"Poppins");const w=x.measureText(s.arriba).width+56,q=ease(t/400);
+  if(s.arriba&&!(look==="notas"||look==="tuit"||s.tipo==="revista"||s.tipo==="dividida")){x.font=F(600,30,"Poppins");const w=x.measureText(s.arriba).width+56,q=ease(t/400);
     caja((W-w)/2,92,w,62,31,acento,q);x.globalAlpha=q;x.fillStyle=fondo;x.textBaseline="middle";x.fillText(s.arriba,(W-w)/2+28,124);x.globalAlpha=1}
   const items=String(s.texto||"").split("\n").filter(Boolean);
-  if(s.tipo==="portada"||s.tipo==="frase"||s.tipo==="cierre"){
+  const peso=fam==="Poppins"?800:fam==="Anton"?400:700;
+  if(D.efecto==="particulas")polvo(t,sobre);
+  if(D.efecto==="flotan"&&s.tipo!=="dividida")flotan(n,t);
+  if(s.tipo==="dividida"){
+    [[0,"#2b2326","#ffffff","#ff6b61","✕",items[2]||"NO HAGAS ESTO"],[1,"#f6efe6","#2b1a1e","#2e7d4f","✓",items[3]||"HACÉ ESTO"]].forEach(([k,bg,tinta,marca,signo,rot])=>{
+      const q=ease((t-k*800)/550),dx=(1-q)*(k?W:-W),y0=k*H/2;
+      x.fillStyle=bg;x.fillRect(dx,y0,W,H/2);
+      x.fillStyle=marca;x.beginPath();x.arc(M+44+dx,y0+130,44*rebote((t-500-k*800)/500),0,7);x.fill();
+      x.fillStyle="#fff";x.font=F(800,50,"Poppins");x.textAlign="center";x.textBaseline="middle";x.fillText(signo,M+44+dx,y0+132);x.textAlign="left";
+      x.fillStyle=marca;x.font=F(800,36,"Poppins");x.fillText(rot,M+110+dx,y0+132);
+      const B=ajustar(items[k]||"",peso,fam,92,A,H/2-330);
+      escribir(B,M+dx,y0+230+(H/2-330-B.alto)/2,peso,fam,tinta,marca,t,700+k*800,true)});
+    if(s.titulo){const T=ajustar(s.titulo,800,"Poppins",40,A-80,100),q=rebote((t-1700)/500),a=T.alto+44;
+      x.save();x.translate(W/2,H/2);x.scale(q,q);caja(-A/2,-a/2,A,a,a/2,"#6e1e2e",1);x.translate(-W/2,-H/2);
+      escribir(T,M,H/2-T.alto/2,800,"Poppins","#fff",null,t,1700,true);x.restore()}
+    letra="#2b1a1e";sobre="#6e1e2e";
+    if(D.efecto==="flotan")flotan(n,t);
+  }else if(s.tipo==="tabla"){
+    const T=ajustar(s.titulo,peso,fam,88,A,220); escribir(T,M,200,peso,fam,letra,sobre,t,200,true);
+    const filas=items.map(l=>l.split("|").map(v=>v.trim())), y=200+T.alto+50, alto=Math.min(150,(piso-y)/Math.max(filas.length,1)), col=(A-20)/2;
+    filas.forEach((f,k)=>{const q=ease((t-800-k*380)/400),yy=y+k*alto;
+      [0,1].forEach(c=>{const px=M+c*(col+20)+(1-q)*(c?90:-90),cab=!k;
+        caja(px,yy,col,alto-14,22,c?acento:(img?"#000":letra),q*(cab?(c?1:.8):(c?.22:(img?.45:.08))));
+        const B=ajustar(f[c]||"",cab?800:600,"Poppins",cab?44:36,col-40,alto-34),tinta=cab?(c?fondo:(img?"#fff":fondo)):letra;
+        x.textAlign="center";x.textBaseline="middle";x.fillStyle=tinta;x.globalAlpha=q;x.font=F(cab?800:600,B.px,"Poppins");
+        B.L.forEach((l,j)=>x.fillText(l.map(p=>p.s).join(" "),px+col/2,yy+(alto-14)/2+(j-(B.L.length-1)/2)*B.px*1.16));x.textAlign="left";x.globalAlpha=1})});
+  }else if(s.tipo==="ruta"){
+    const T=ajustar(s.titulo,peso,fam,88,A,220); escribir(T,M,200,peso,fam,letra,sobre,t,200,true);
+    const y=200+T.alto+90, paso=(piso-y-40)/Math.max(items.length-1,1), P=items.map((_,k)=>[k%2?W-M-60:M+60,y+k*paso]), m=ease((t-700)/(items.length*520))*(items.length-1);
+    x.strokeStyle=sobre;x.lineWidth=9;x.lineCap="round";x.setLineDash([4,22]);
+    for(let k=0;k<P.length-1&&k<m;k++){const [a,b]=P[k],[c,d]=P[k+1],u=Math.min(m-k,1);x.beginPath();
+      for(let j=0;j<=30*u;j++){const v=j/30,e=v*v*(3-2*v);x.lineTo(a+(c-a)*e,b+(d-b)*v)}x.stroke()}
+    x.setLineDash([]);
+    P.forEach(([a,b],k)=>{const q=rebote((t-700-k*520)/500);if(!q)return;
+      x.beginPath();x.arc(a,b,48*q,0,7);x.fillStyle=sobre;x.fill();x.fillStyle=img?"#111":fondo;x.font=F(800,40,"Poppins");x.textAlign="center";x.textBaseline="middle";x.fillText(k+1,a,b+2);x.textAlign="left";
+      const B=ajustar(items[k],600,"Poppins",42,A-300,Math.min(paso,170)-20),tx=k%2?W-M-150:M+150;
+      x.fillStyle=letra;x.globalAlpha=ease((t-850-k*520)/400);x.font=F(600,B.px,"Poppins");x.textAlign=k%2?"right":"left";
+      B.L.forEach((l,j)=>x.fillText(l.map(p=>p.s).join(" "),tx,b+(j-(B.L.length-1)/2)*B.px*1.16));x.textAlign="left";x.globalAlpha=1});
+  }else if(s.tipo==="miniatura"){
+    if(!img){x.save();x.translate(W/2,H*.45);x.rotate(t/6000);x.fillStyle=acento;x.globalAlpha=.14;for(let k=0;k<14;k++){x.rotate(Math.PI/7);x.beginPath();x.moveTo(0,0);x.lineTo(1200,-120);x.lineTo(1200,120);x.fill()}x.restore();x.globalAlpha=1}
+    const T=ajustar(String(s.titulo||"").toUpperCase(),400,"Anton",210,A,720),y=(H-T.alto)/2-40;
+    x.shadowColor=img||look==="impacto"?"#000c":"#0003";x.shadowOffsetX=x.shadowOffsetY=10;
+    escribir(T,M,y,400,"Anton",letra,sobre,t,150,true);x.shadowColor="transparent";x.shadowOffsetX=x.shadowOffsetY=0;
+    if(s.texto){const S=ajustar(s.texto,800,"Poppins",44,A-90,130),q=rebote((t-1100)/500),a=S.alto+46,cy=y+T.alto+60+a/2;
+      x.save();x.translate(W/2,cy);x.scale(q,q);x.rotate(-.03);caja(-A/2,-a/2,A,a,18,"#d62f3a",1);x.translate(-W/2,-cy);escribir(S,M,cy-S.alto/2,800,"Poppins","#fff",null,t,1100,true);x.restore()}
+  }else if(s.tipo==="revista"){
+    const cab=(s.arriba||"REVISTA").toUpperCase();let px=250;x.font=F(900,px,"Playfair Display");while(x.measureText(cab).width>W-100&&px>90){px-=10;x.font=F(900,px,"Playfair Display")}
+    const q=ease(t/600);x.globalAlpha=q;x.fillStyle=sobre;x.textAlign="center";x.textBaseline="alphabetic";x.fillText(cab,W/2,270-(1-q)*60);x.textAlign="left";
+    x.fillRect(M,308,A,4);x.fillStyle=letra;x.font=F(600,26,"Poppins");x.fillText("EDICIÓN ESPECIAL",M,350);x.textAlign="right";x.fillText(D.usuario||"",W-M,350);x.textAlign="left";x.globalAlpha=1;
+    let y=430;items.slice(0,3).forEach((it,k)=>{const B=ajustar(it,600,"Poppins",36,380,140),u=ease((t-700-k*300)/450);x.globalAlpha=u;x.fillStyle=sobre;x.fillRect(M-(1-u)*60,y,70,6);x.globalAlpha=1;
+      escribir(B,M,y+24,600,"Poppins",letra,null,t,750+k*300,false);y+=B.alto+70});
+    const T=ajustar(s.titulo,peso,fam,150,A,Math.max(H-170-y,200));escribir(T,M,H-160-T.alto,peso,fam,letra,sobre,t,500,false);
+  }else if(s.tipo==="portada"||s.tipo==="frase"||s.tipo==="cierre"){
     const abajo=D.efecto==="sobre"||conPiso||(D.efecto==="viaje"&&recorte);
     const T=ajustar(s.titulo,fam==="Poppins"?800:fam==="Anton"?400:700,fam,s.tipo==="portada"?132:112,A,abajo?300:640);
     const S=s.texto?ajustar(s.texto,400,"Poppins",46,A-60,240):null;
@@ -263,7 +341,9 @@ function dibujar(n,t){
   }else if(s.tipo==="cifra"){
     const num=String(s.numero||"3"), m=ease((t-200)/1100), ver_=num.replace(/\d+/,d=>Math.round(d*m));
     let px=520; x.font=F(900,px,"Playfair Display"); while(x.measureText(num).width>A&&px>120){px-=20;x.font=F(900,px,"Playfair Display")}
-    x.fillStyle=sobre;x.textAlign="center";x.textBaseline="alphabetic";x.fillText(ver_,W/2,640);x.textAlign="left";
+    x.fillStyle=sobre;
+    if(D.efecto==="particulas"){puntosDe(num).forEach(([a,b],k)=>{const u=ease((t-200-azar(k+1)*700)/1100),r_=Math.sin(t/300+k)*1.6;x.beginPath();x.arc(a*u+azar(k)*W*(1-u)+r_,(b+210)*u+azar(k+99)*H*(1-u),4.6,0,7);x.fill()})}
+    else{x.textAlign="center";x.textBaseline="alphabetic";x.fillText(ver_,W/2,640);x.textAlign="left"}
     const T=ajustar(s.titulo,fam==="Poppins"?800:fam==="Anton"?400:700,fam,84,A,260);
     escribir(T,M,720,fam==="Poppins"?800:fam==="Anton"?400:700,fam,letra,sobre,t,900,true);
     if(s.texto){const S=ajustar(s.texto,400,"Poppins",42,A,150);escribir(S,M,720+T.alto+30,400,"Poppins",letra,null,t,1400,true)}
@@ -314,15 +394,17 @@ function bucle(now){if(!ocupado){if(pelicula){const t=now-pelicula;if(t<largo())
 
 /* ---------- pantalla ---------- */
 const CAMPOS=["tipo","arriba","titulo","texto","numero","fuenteDato"];
+const GUIA={dividida:"Renglón 1: lo que NO. Renglón 2: lo que SÍ. (3 y 4, opcional: tus carteles.)",tabla:"Un renglón por fila, con | en el medio. El primero son los títulos: Antes | Ahora",ruta:"Un renglón por parada, de 3 a 5.",miniatura:"Título de 3 a 5 palabras. El texto va en el cartel rojo.",revista:"El cartelito de arriba es el nombre de la revista. Texto: hasta 3 titulares chicos.",cifra:"Con «Lluvia de partículas», el número se arma solo."};
+const porTipo=()=>{const v=D.laminas[i].tipo;$("deCifra").hidden=v!=="cifra";$("guia").textContent=GUIA[v]||""};
 function ver(n){
   i=Math.max(0,Math.min(n,D.laminas.length-1)); t0=performance.now(); pelicula=0;
   CAMPOS.forEach(c=>$(c).value=D.laminas[i][c]||"");
-  $("deCifra").hidden=D.laminas[i].tipo!=="cifra";
+  porTipo();
   $("nums").innerHTML="";
   const c=String(D.laminas[i].foto||"").split(":")[0];if(FOTOS[c])$("cat").value=c;galeria();
   D.laminas.forEach((_,k)=>{const b=document.createElement("button");b.textContent=k+1;if(k===i)b.className="on";b.onclick=()=>ver(k);$("nums").appendChild(b)});
 }
-CAMPOS.forEach(c=>$(c).addEventListener("input",()=>{D.laminas[i][c]=$(c).value;guardar();$("deCifra").hidden=D.laminas[i].tipo!=="cifra"}));
+CAMPOS.forEach(c=>$(c).addEventListener("input",()=>{D.laminas[i][c]=$(c).value;guardar();porTipo()}));
 $("look").value=D.look||"";$("look").onchange=()=>{D.look=$("look").value;guardar();t0=performance.now();pelicula=0};
 ESTILOS.forEach((e,k)=>{const b=document.createElement("button");b.textContent=e[0];b.style.cssText=`background:${e[1]};color:${e[2]};border-color:${e[3]}`;b.onclick=()=>{D.col=e.slice(1);colores();guardar()};$("estilos").appendChild(b)});
 const COL=["cFondo","cLetra","cAcento"];
@@ -397,8 +479,8 @@ async function todo(tipo){
 $("zipFotos").onclick=()=>tarea(()=>todo("png"));
 $("zipVideos").onclick=()=>tarea(()=>todo("video"));
 
-const AYUDA={panorama:"UNA foto (la de la lámina 1) sigue de lámina en lámina al deslizar.",crece:"La planta crece en cada lámina y florece en la última. Poco texto por lámina.",armar:"En cada lámina cae un bloque más: ideal para pasos.",viaje:"Una línea une todas las láminas. Con tu recorte, usá portada, frase o cierre con poco texto.",zoom:"Poné UNA foto en la lámina 1: las demás la acercan solas.",revelar:"Poné UNA foto en la lámina 1: arranca borrosa y se aclara al final.",sobre:"Usá portada, frase y cierre, con título corto."};
-function efecto(){$("efecto").value=D.efecto||"";[...$("chips").children].forEach(b=>b.className=b.dataset.v===(D.efecto||"")?"on":"");$("ayuda").textContent=AYUDA[D.efecto]||"";$("deViaje").hidden=D.efecto!=="viaje";$("viajero").value=D.viajero||"🤍"}
+const AYUDA={panorama:"UNA foto (la de la lámina 1) sigue de lámina en lámina al deslizar.",crece:"La planta crece en cada lámina y florece en la última. Poco texto por lámina.",armar:"En cada lámina cae un bloque más: ideal para pasos.",viaje:"Una línea une todas las láminas. Con tu recorte, usá portada, frase o cierre con poco texto.",zoom:"Poné UNA foto en la lámina 1: las demás la acercan solas.",revelar:"Poné UNA foto en la lámina 1: arranca borrosa y se aclara al final.",sobre:"Usá portada, frase y cierre, con título corto.",flotan:"Tu emoji (o tu recorte) flota y cruza de una lámina a la otra.",particulas:"Brillan en todas. En «Número gigante» forman el número."};
+function efecto(){$("efecto").value=D.efecto||"";[...$("chips").children].forEach(b=>b.className=b.dataset.v===(D.efecto||"")?"on":"");$("ayuda").textContent=AYUDA[D.efecto]||"";$("deViaje").hidden=D.efecto!=="viaje"&&D.efecto!=="flotan";$("viajero").value=D.viajero||"🤍"}
 $("efecto").onchange=e=>{D.efecto=e.target.value;guardar();efecto();t0=performance.now()};
 $("viajero").oninput=e=>{D.viajero=e.target.value;guardar()};
 $("recorte").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{recorte=im;t0=performance.now()};im.src=URL.createObjectURL(f)};
@@ -407,6 +489,7 @@ $("sinrecorte").onclick=()=>{recorte=null;$("recorte").value=""};
 $("entrada").value=D.entrada||"suben";$("entrada").onchange=()=>{D.entrada=$("entrada").value;guardar();t0=performance.now();pelicula=0};
 $("todoMov").onclick=()=>pelicula=performance.now();
 $("unVideo").onclick=()=>tarea(async()=>{$("estado").textContent=`Grabando ${Math.round(largo()/1000)} segundos: no cambies de pestaña…`;bajar(await grabar(cuadro,largo()),"carrusel-entero."+EXT);$("estado").textContent=avisoVideo()});
+["400 100px Anton","700 100px Caveat","900 100px 'Playfair Display'"].forEach(f=>document.fonts&&document.fonts.load(f));
 efecto();colores();ver(0);requestAnimationFrame(bucle);
 </script>
 </body>
